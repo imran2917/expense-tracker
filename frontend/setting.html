@@ -16,7 +16,7 @@
     <!-- Main Dashboard Layout -->
     <div class="dashboard-layout">
 
-        <!-- Sidebar -->
+        <!-- Main Sidebar -->
         <aside class="sidebar">
 
             <h2 class="logo">Expense<span>Tracker</span></h2>
@@ -59,37 +59,44 @@
 
                     <nav class="settings-nav">
 
-                        <button class="settings-nav-item active"
+                        <button type="button"
+                            class="settings-nav-item active"
                             data-settings-section="profile">
                             Account & Profile
                         </button>
 
-                        <button class="settings-nav-item"
+                        <button type="button"
+                            class="settings-nav-item"
                             data-settings-section="preferences">
                             Preferences
                         </button>
 
-                        <button class="settings-nav-item"
+                        <button type="button"
+                            class="settings-nav-item"
                             data-settings-section="notifications">
                             Notifications
                         </button>
 
-                        <button class="settings-nav-item"
+                        <button type="button"
+                            class="settings-nav-item"
                             data-settings-section="appearance">
                             Appearance
                         </button>
 
-                        <button class="settings-nav-item"
+                        <button type="button"
+                            class="settings-nav-item"
                             data-settings-section="security">
                             Security & Privacy
                         </button>
 
-                        <button class="settings-nav-item"
+                        <button type="button"
+                            class="settings-nav-item"
                             data-settings-section="data">
                             Data & Storage
                         </button>
 
-                        <button class="settings-nav-item"
+                        <button type="button"
+                            class="settings-nav-item"
                             data-settings-section="application">
                             Application Settings
                         </button>
@@ -103,8 +110,7 @@
                 <div class="settings-content">
 
                     <!-- Account & Profile Section -->
-                    <section class="settings-section"
-                        id="profile">
+                    <section class="settings-section" id="profile">
 
                         <div class="settings-section-header">
 
@@ -118,68 +124,197 @@
                         </div>
 
 
-                        <!-- Profile Form -->
-                        <form id="profileForm">
+                        <!-- Personal Information Card -->
+                        <div class="settings-card">
 
-                            <!-- Full Name -->
-                            <div class="form-group">
+                            <div class="settings-card-header">
 
-                                <label for="fullName">
-                                    Full Name
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="fullName"
-                                    name="fullName"
-                                    placeholder="Enter your full name"
-                                >
-
-                            </div>
-
-
-                            <!-- Email -->
-                            <div class="form-group">
-
-                                <label for="email">
-                                    Email Address
-                                </label>
-
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    placeholder="Enter your email address"
-                                >
-
-                            </div>
-
-
-                            <!-- Profile Picture Placeholder -->
-                            <div class="form-group">
-
-                                <label>Profile Picture</label>
+                                <h3>Personal Information</h3>
 
                                 <p>
-                                    Profile picture management
-                                    can be added later.
+                                    Update your name and email address.
                                 </p>
 
                             </div>
 
 
-                            <!-- Save Button -->
-                            <div class="settings-actions">
+                            <!-- Profile Form -->
+                            <form id="profileForm">
 
-                                <button
-                                    type="submit"
-                                    class="btn-primary">
-                                    Save Changes
-                                </button>
+                                <!-- Full Name -->
+                                <div class="form-group">
+
+                                    <label for="fullName">
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="fullName"
+                                        name="fullName"
+                                        placeholder="Enter your full name"
+                                        autocomplete="name"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <!-- Email Address -->
+                                <div class="form-group">
+
+                                    <label for="email">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        placeholder="Enter your email address"
+                                        autocomplete="email"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <!-- Profile Picture Placeholder -->
+                                <div class="form-group">
+
+                                    <label>Profile Picture</label>
+
+                                    <p>
+                                        Profile picture management
+                                        can be added later.
+                                    </p>
+
+                                </div>
+
+
+                                <!-- Profile Feedback -->
+                                <div id="profileMessage"
+                                    class="settings-message"
+                                    role="status"
+                                    aria-live="polite">
+                                </div>
+
+
+                                <!-- Save Profile -->
+                                <div class="settings-actions">
+
+                                    <button
+                                        type="submit"
+                                        class="btn-primary">
+                                        Save Profile
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- Change Password Card -->
+                        <div class="settings-card">
+
+                            <div class="settings-card-header">
+
+                                <h3>Change Password</h3>
+
+                                <p>
+                                    Change your password to keep
+                                    your account secure.
+                                </p>
 
                             </div>
 
-                        </form>
+
+                            <!-- Password Form -->
+                            <form id="passwordForm">
+
+                                <!-- Current Password -->
+                                <div class="form-group">
+
+                                    <label for="currentPassword">
+                                        Current Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        id="currentPassword"
+                                        name="currentPassword"
+                                        placeholder="Enter your current password"
+                                        autocomplete="current-password"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <!-- New Password -->
+                                <div class="form-group">
+
+                                    <label for="newPassword">
+                                        New Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        id="newPassword"
+                                        name="newPassword"
+                                        placeholder="Enter your new password"
+                                        autocomplete="new-password"
+                                        minlength="8"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <!-- Confirm New Password -->
+                                <div class="form-group">
+
+                                    <label for="confirmPassword">
+                                        Confirm New Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        id="confirmPassword"
+                                        name="confirmPassword"
+                                        placeholder="Confirm your new password"
+                                        autocomplete="new-password"
+                                        minlength="8"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <!-- Password Feedback -->
+                                <div id="passwordMessage"
+                                    class="settings-message"
+                                    role="status"
+                                    aria-live="polite">
+                                </div>
+
+
+                                <!-- Update Password -->
+                                <div class="settings-actions">
+
+                                    <button
+                                        type="submit"
+                                        class="btn-primary">
+                                        Update Password
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
 
                     </section>
 
@@ -190,6 +325,10 @@
         </main>
 
     </div>
+
+
+    <!-- Settings JavaScript -->
+    <script src="js/settings.js"></script>
 
 </body>
 

@@ -803,3 +803,116 @@ input[type="number"]::-webkit-outer-spin-button {
     }
 
 }
+
+
+
+/* ============================= */
+/* SETTINGS PROFILE CARDS        */
+/* ============================= */
+
+.settings-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+
+/* Card Header */
+
+.settings-card-header {
+    margin-bottom: 25px;
+}
+
+.settings-card-header h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.settings-card-header p {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+
+/* Form Inputs */
+
+.settings-card .form-group {
+    margin-bottom: 20px;
+}
+
+.settings-card .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.settings-card .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #111827;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.settings-card .form-group input:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.settings-card .form-group input::placeholder {
+    color: #9ca3af;
+}
+
+
+/* Profile Picture Placeholder Text */
+
+.settings-card .form-group p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+
+/* Form Actions */
+
+.settings-card .settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+
+/* Feedback Messages */
+
+.settings-message {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+
+/* Responsive Settings Cards */
+
+@media (max-width: 600px) {
+
+    .settings-card {
+        padding: 18px;
+    }
+
+    .settings-card .settings-actions {
+        justify-content: stretch;
+    }
+
+    .settings-card .settings-actions button {
+        width: 100%;
+    }
+
+}

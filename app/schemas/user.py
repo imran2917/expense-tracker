@@ -33,3 +33,26 @@ class UserResponseDto(BaseModel):
 
 
     model_config = ConfigDict(from_attributes = True)
+
+
+class UserUpdateDto(BaseModel):
+    name: str = Field(
+        ...,
+        min_length=5,
+        max_length=50
+    )
+
+    email: EmailStr
+
+class UserChangePasswordDto(BaseModel):
+    current_password: str = Field(
+        ...,
+        min_length=8,
+        max_length=50
+    )
+
+    new_password: str = Field(
+        ...,
+        min_length=8,
+        max_length=50
+    )
