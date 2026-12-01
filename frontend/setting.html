@@ -3,31 +3,52 @@
 <html lang="en">
 
 <head>
+
+    <!-- Basic Page Configuration -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Page Title -->
     <title>Settings - Expense Tracker</title>
 
+    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
+
 </head>
 
 <body>
 
-    <!-- Main Dashboard Layout -->
+    <!-- ===================================================== -->
+    <!-- MAIN DASHBOARD LAYOUT                                  -->
+    <!-- ===================================================== -->
+
     <div class="dashboard-layout">
 
-        <!-- Main Sidebar -->
+
+        <!-- ================================================= -->
+        <!-- MAIN SIDEBAR                                       -->
+        <!-- ================================================= -->
+
         <aside class="sidebar">
 
+            <!-- Application Logo -->
             <h2 class="logo">Expense<span>Tracker</span></h2>
 
+            <!-- Main Navigation Links -->
             <nav class="sidebar-nav">
+
                 <a href="dashboard.html">Dashboard</a>
+
                 <a href="expenses.html">Expenses</a>
+
                 <a href="reports.html">Reports</a>
+
+                <!-- Currently Active Page -->
                 <a href="settings.html" class="active">Settings</a>
+
             </nav>
 
+            <!-- Logout Button -->
             <button id="logoutBtn" class="btn-danger">
                 Logout
             </button>
@@ -35,70 +56,118 @@
         </aside>
 
 
-        <!-- Main Content -->
+        <!-- ================================================= -->
+        <!-- MAIN CONTENT AREA                                   -->
+        <!-- ================================================= -->
+
         <main class="dashboard-main">
 
-            <!-- Settings Header -->
+
+            <!-- ============================================= -->
+            <!-- SETTINGS PAGE HEADER                           -->
+            <!-- ============================================= -->
+
             <header class="dashboard-header">
 
                 <div>
+
                     <h1>Settings</h1>
-                    <p>Manage your account and application preferences.</p>
+
+                    <p>
+                        Manage your account and application preferences.
+                    </p>
+
                 </div>
 
             </header>
 
 
-            <!-- Settings Layout -->
+            <!-- ============================================= -->
+            <!-- SETTINGS LAYOUT                                 -->
+            <!-- ============================================= -->
+
             <section class="settings-layout">
 
-                <!-- Settings Navigation -->
+
+                <!-- ========================================= -->
+                <!-- SETTINGS NAVIGATION SIDEBAR                -->
+                <!-- ========================================= -->
+
                 <aside class="settings-sidebar">
 
                     <h3>Settings</h3>
 
+                    <!-- Buttons used to switch between settings sections -->
                     <nav class="settings-nav">
 
+
+                        <!-- Account & Profile Navigation -->
                         <button type="button"
                             class="settings-nav-item active"
                             data-settings-section="profile">
+
                             Account & Profile
+
                         </button>
 
+
+                        <!-- Preferences Navigation -->
                         <button type="button"
                             class="settings-nav-item"
                             data-settings-section="preferences">
+
                             Preferences
+
                         </button>
 
+
+                        <!-- Notifications Navigation -->
                         <button type="button"
                             class="settings-nav-item"
                             data-settings-section="notifications">
+
                             Notifications
+
                         </button>
 
+
+                        <!-- Appearance Navigation -->
                         <button type="button"
                             class="settings-nav-item"
                             data-settings-section="appearance">
+
                             Appearance
+
                         </button>
 
+
+                        <!-- Security & Privacy Navigation -->
                         <button type="button"
                             class="settings-nav-item"
                             data-settings-section="security">
+
                             Security & Privacy
+
                         </button>
 
+
+                        <!-- Data & Storage Navigation -->
                         <button type="button"
                             class="settings-nav-item"
                             data-settings-section="data">
+
                             Data & Storage
+
                         </button>
 
+
+                        <!-- Application Settings Navigation -->
                         <button type="button"
                             class="settings-nav-item"
                             data-settings-section="application">
+
                             Application Settings
+
                         </button>
 
                     </nav>
@@ -106,12 +175,21 @@
                 </aside>
 
 
-                <!-- Settings Content -->
+                <!-- ========================================= -->
+                <!-- SETTINGS CONTENT CONTAINER                 -->
+                <!-- ========================================= -->
+
                 <div class="settings-content">
 
-                    <!-- Account & Profile Section -->
+
+                    <!-- ===================================== -->
+                    <!-- ACCOUNT & PROFILE SECTION             -->
+                    <!-- ===================================== -->
+
                     <section class="settings-section" id="profile">
 
+
+                        <!-- Section Heading -->
                         <div class="settings-section-header">
 
                             <h2>Account & Profile</h2>
@@ -124,9 +202,14 @@
                         </div>
 
 
-                        <!-- Personal Information Card -->
+                        <!-- ================================= -->
+                        <!-- PERSONAL INFORMATION CARD          -->
+                        <!-- ================================= -->
+
                         <div class="settings-card">
 
+
+                            <!-- Card Heading -->
                             <div class="settings-card-header">
 
                                 <h3>Personal Information</h3>
@@ -138,10 +221,11 @@
                             </div>
 
 
-                            <!-- Profile Form -->
+                            <!-- Personal Information Form -->
                             <form id="profileForm">
 
-                                <!-- Full Name -->
+
+                                <!-- Full Name Field -->
                                 <div class="form-group">
 
                                     <label for="fullName">
@@ -160,7 +244,7 @@
                                 </div>
 
 
-                                <!-- Email Address -->
+                                <!-- Email Address Field -->
                                 <div class="form-group">
 
                                     <label for="email">
@@ -192,7 +276,7 @@
                                 </div>
 
 
-                                <!-- Profile Feedback -->
+                                <!-- Profile Update Feedback -->
                                 <div id="profileMessage"
                                     class="settings-message"
                                     role="status"
@@ -200,13 +284,15 @@
                                 </div>
 
 
-                                <!-- Save Profile -->
+                                <!-- Save Profile Button -->
                                 <div class="settings-actions">
 
                                     <button
                                         type="submit"
                                         class="btn-primary">
+
                                         Save Profile
+
                                     </button>
 
                                 </div>
@@ -216,9 +302,14 @@
                         </div>
 
 
-                        <!-- Change Password Card -->
+                        <!-- ================================= -->
+                        <!-- CHANGE PASSWORD CARD              -->
+                        <!-- ================================= -->
+
                         <div class="settings-card">
 
+
+                            <!-- Card Heading -->
                             <div class="settings-card-header">
 
                                 <h3>Change Password</h3>
@@ -231,10 +322,11 @@
                             </div>
 
 
-                            <!-- Password Form -->
+                            <!-- Change Password Form -->
                             <form id="passwordForm">
 
-                                <!-- Current Password -->
+
+                                <!-- Current Password Field -->
                                 <div class="form-group">
 
                                     <label for="currentPassword">
@@ -253,7 +345,7 @@
                                 </div>
 
 
-                                <!-- New Password -->
+                                <!-- New Password Field -->
                                 <div class="form-group">
 
                                     <label for="newPassword">
@@ -273,7 +365,7 @@
                                 </div>
 
 
-                                <!-- Confirm New Password -->
+                                <!-- Confirm New Password Field -->
                                 <div class="form-group">
 
                                     <label for="confirmPassword">
@@ -293,7 +385,7 @@
                                 </div>
 
 
-                                <!-- Password Feedback -->
+                                <!-- Password Update Feedback -->
                                 <div id="passwordMessage"
                                     class="settings-message"
                                     role="status"
@@ -301,13 +393,15 @@
                                 </div>
 
 
-                                <!-- Update Password -->
+                                <!-- Update Password Button -->
                                 <div class="settings-actions">
 
                                     <button
                                         type="submit"
                                         class="btn-primary">
+
                                         Update Password
+
                                     </button>
 
                                 </div>
@@ -318,17 +412,119 @@
 
                     </section>
 
+
+                    <!-- ===================================== -->
+                    <!-- APPEARANCE SECTION                    -->
+                    <!-- ===================================== -->
+
+                    <section class="settings-section" id="appearance">
+
+
+                        <!-- Section Heading -->
+                        <div class="settings-section-header">
+
+                            <h2>Appearance</h2>
+
+                            <p>
+                                Customize the visual appearance
+                                of your Expense Tracker.
+                            </p>
+
+                        </div>
+
+
+                        <!-- ================================= -->
+                        <!-- THEME SETTINGS CARD                -->
+                        <!-- ================================= -->
+
+                        <div class="settings-card">
+
+
+                            <!-- Card Heading -->
+                            <div class="settings-card-header">
+
+                                <h3>Theme</h3>
+
+                                <p>
+                                    Choose how your application looks.
+                                </p>
+
+                            </div>
+
+
+                            <!-- ================================= -->
+                            <!-- THEME SELECTION                   -->
+                            <!-- ================================= -->
+
+                            <div class="form-group">
+
+                                <label for="themeSelect">
+                                    Select Theme
+                                </label>
+
+
+                                <!--
+                                    Theme options:
+
+                                    light  = Light Mode
+                                    dark   = Dark Mode
+                                    system = Follow Operating System
+                                -->
+
+                                <select id="themeSelect">
+
+                                    <option value="light">
+                                        Light Mode
+                                    </option>
+
+                                    <option value="dark">
+                                        Dark Mode
+                                    </option>
+
+                                    <option value="system">
+                                        System Default
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Theme Change Feedback -->
+                            <div id="themeMessage"
+                                class="settings-message"
+                                role="status"
+                                aria-live="polite">
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
                 </div>
+                <!-- END SETTINGS CONTENT -->
+
 
             </section>
+            <!-- END SETTINGS LAYOUT -->
+
 
         </main>
+        <!-- END MAIN CONTENT -->
+
 
     </div>
+    <!-- END DASHBOARD LAYOUT -->
 
 
-    <!-- Settings JavaScript -->
+    <!-- ===================================================== -->
+    <!-- SETTINGS JAVASCRIPT                                   -->
+    <!-- ===================================================== -->
+
+    <script src="js/theme.js"></script>
     <script src="js/settings.js"></script>
+
 
 </body>
 
