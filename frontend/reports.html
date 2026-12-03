@@ -23,7 +23,7 @@
                 <a href="dashboard.html">Dashboard</a>
                 <a href="expenses.html">Expenses</a>
                 <a href="reports.html" class="active">Reports</a>
-
+                <a href="categories.html">Categories</a>
                 <a href="setting.html">Settings</a>
             </nav>
 
@@ -127,6 +127,7 @@
                             <tr>
                                 <th>Title</th>
                                 <th>Description</th>
+                                <th>Category</th>
                                 <th id="sortAmount" style="cursor: pointer">Amount :</th>
                                 <th id="sortDate" style="cursor: pointer">Date</th>
                                 <th>Last Update</th>
@@ -198,6 +199,14 @@
                     >
                 </div>
 
+                <div class="form-group">
+                    <label for="expenseCategory">Category</label>
+
+                    <select id="expenseCategory" required>
+                        <option value="" disabled selected>Select a category</option>
+                    </select>
+                </div>
+
 
                 <div class="modal-buttons">
 
@@ -266,6 +275,13 @@
                         required
                     >
                 </div>
+
+                <div class="form-group">
+                    <label for="editExpenseCategory">Category</label>
+
+                    <select id="editExpenseCategory" required>
+                        <option value="" disabled selected>Select a category</option>
+                    </select>
 
 
                 <div class="modal-buttons">

@@ -1154,3 +1154,41 @@ td {
 .settings-nav button[data-settings-section]:not([data-settings-section="profile"]) {
     display: none;
 }
+
+
+/* Category Dropdown Styling */
+#expenseCategory,
+#editExpenseCategory {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #333;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover Effect */
+#expenseCategory:hover,
+#editExpenseCategory:hover {
+    border-color: #9ca3af;
+}
+
+/* Focus Effect */
+#expenseCategory:focus,
+#editExpenseCategory:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Dropdown Options */
+#expenseCategory option,
+#editExpenseCategory option {
+    padding: 10px;
+    background-color: #ffffff;
+    color: #333333;
+}

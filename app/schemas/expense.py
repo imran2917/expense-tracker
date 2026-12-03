@@ -23,6 +23,11 @@ class ExpenseRequestDto(BaseModel):
         min_length=1,
         max_length=500
     )
+    category_id: int = Field(
+    ...,
+    description="Select a category for this expense",
+    gt=0
+)
 
     show: bool = True
 
@@ -34,6 +39,7 @@ class ExpenseResponseDto(BaseModel):
     id: int
     title: str
     amount: float
+    category_id: int
     description: str
     show: bool
     created_at: datetime | None = None

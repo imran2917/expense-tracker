@@ -1,40 +1,33 @@
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-DATABASE_URL = "sqlite:///./expense.db"
 
+# Load environment variables from .env
+load_dotenv()
 
+# Get PostgreSQL connection URL
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-# CREATE ENGINE 
-engine = create_engine(
-    DATABASE_URL,
-    connect_args = {
-        "check_same_thread" : False, 
-    }
-)
-# SESSION
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL is not configured")
+
+# Create database engine
+engine = create_engine(DATABASE_URL)
+
+# Create database sessions
 LocalSession = sessionmaker(
-    autocommit = False,
-    autoflush = False,
-    bind = engine
+    autocommit=False,
+    autoflush=False,
+    bind=engine
 )
 
-
-
-# DEPENDECY 
-
-# This function is used as fastAPI  dependency
-# It's job is to make the session and accespt the api request and close when the requested ended up
 def get_db():
     db = LocalSession()
     try:
-        # This Give the session to the fastapi
         yield db
     finally:
-        # weither database open or throws a session IT WILL(db) close
         db.close()
 
-
-
+# Base class for SQLAlchemy models
 BASE = declarative_base()
-
-

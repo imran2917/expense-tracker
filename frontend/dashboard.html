@@ -19,6 +19,7 @@
             <nav class="sidebar-nav">
                 <a href="dashboard.html" class = "active">Dashboard</a>
                 <a href="expenses.html">Expenses</a>
+                <a href="categories.html">Categories</a>
                 <a href="reports.html">Reports</a>
                 <a href="setting.html">Settings</a>
             </nav>
@@ -91,6 +92,7 @@
                             <tr>
                                 <th>Title</th>
                                 <th>Description</th>
+                                <th>Category</th>
                                 <th>Amount</th>
                                 <th>Date</th>
                                 <th>Last Update</th>
@@ -133,7 +135,6 @@
                     required
                 >
             </div>
-
             <!-- Expense Description -->
             <div class="form-group">
                 <label for="expenseDescription">Description</label>
@@ -157,6 +158,14 @@
                     step="1"
                     required
                 >
+            </div>
+            <div class="form-group">
+                <label for="expenseCategory">Category</label>
+
+                <select id="expenseCategory" required>
+                    <option value="" disabled selected>Select a category</option>
+                </select>   
+
             </div>
 
             <!-- Buttons -->
@@ -227,6 +236,12 @@
                     required
                 >
             </div>
+            <div class="form-group">
+                <label for="editExpenseCategory">Category</label>
+
+                <select id="editExpenseCategory" required>
+                    <option value="" disabled selected>Select a category</option>
+                </select>
 
             <!-- Buttons -->
             <div class="modal-buttons">

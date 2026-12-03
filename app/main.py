@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import models.user
 import models.expense
+import models.category
 app = FastAPI(title = "FastApi Backend")
 
 
@@ -23,17 +24,15 @@ app.add_middleware(
 from routers.expense import expense_router
 app.include_router(expense_router)
 
+from routers.category import category_router
+app.include_router(category_router)
+
 from routers.user import user_router
 app.include_router(user_router)
 
 # authentication api
 from routers.auth import auth_router
 app.include_router(auth_router)
-
-
-# Create Table
-BASE.metadata.create_all(bind=engine)
-
 
 
 @app.get("/")

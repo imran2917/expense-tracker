@@ -39,5 +39,10 @@ class Expense(BASE):
         ForeignKey("users.id"),
         nullable = False
     )
+    category_id = Column(
+        Integer, ForeignKey("categories.id"),
+        nullable = False
+    )
 
     user = relationship("User", back_populates = "expenses")
+    category = relationship("Category", back_populates = "expenses")

@@ -1,5 +1,68 @@
 
 let selectedExpenseId = null;
+let categoryNames = {};
+// Get both category dropdowns
+const expenseCategorySelect = document.getElementById("expenseCategory");
+const editExpenseCategorySelect = document.getElementById("editExpenseCategory");
+
+// Fetch categories and populate both dropdowns
+async function loadCategories() {
+
+    const token = localStorage.getItem("access_token");
+
+    try {
+
+        const response = await fetch("http://127.0.0.1:8000/categories/", {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch categories");
+        }
+
+        const result = await response.json();
+        const categories = result.data.categories;
+
+        categoryNames = {};
+        categories.forEach(category => {
+            categoryNames[category.id] = category.name;
+        });
+
+        // Clear existing options
+        expenseCategorySelect.innerHTML =
+            '<option value="" disabled selected>Select a category</option>';
+
+        editExpenseCategorySelect.innerHTML =
+            '<option value="" disabled selected>Select a category</option>';
+
+        // Add each category to both dropdowns
+        categories.forEach(function (category) {
+
+            const addOption = document.createElement("option");
+            addOption.value = category.id;
+            addOption.textContent = category.name;
+
+            const editOption = document.createElement("option");
+            editOption.value = category.id;
+            editOption.textContent = category.name;
+
+            expenseCategorySelect.appendChild(addOption);
+            editExpenseCategorySelect.appendChild(editOption);
+
+        });
+
+    }
+    catch (error) {
+
+        console.error("Category Fetch Error:", error);
+        alert("Unable to load categories.");
+
+    }
+}
+
 
 // Get Edit Expense Modal
 const editExpenseModal = document.getElementById("editExpenseModal");
@@ -30,6 +93,7 @@ editExpenseForm.addEventListener("submit", async function (event) {
     const title = document.getElementById("editExpenseTitle").value;
     const description = document.getElementById("editExpenseDescription").value;
     const amount = document.getElementById("editExpenseAmount").value;
+    const categoryId = Number(editExpenseCategorySelect.value);
 
     // Get login token
     const token = localStorage.getItem("access_token");
@@ -51,6 +115,7 @@ editExpenseForm.addEventListener("submit", async function (event) {
                     title: title,
                     description: description,
                     amount: Number(amount),
+                    category_id : categoryId,
                     show: true
                 })
             }
@@ -101,6 +166,7 @@ addExpenseForm.addEventListener("submit", async function (event) {
     const title = document.getElementById("expenseTitle").value;
     const description = document.getElementById("expenseDescription").value;
     const amount = document.getElementById("expenseAmount").value;
+    const  categoryId = Number(expenseCategorySelect.value);
 
     // Get login token
     const token = localStorage.getItem("access_token");
@@ -121,6 +187,7 @@ addExpenseForm.addEventListener("submit", async function (event) {
                 title: title,
                 description: description,
                 amount: Number(amount),
+                category_id : categoryId,
                 show: true
             })
         });
@@ -328,6 +395,12 @@ async function loadExpenses() {
                 const descriptionCell = document.createElement("td");
                 descriptionCell.textContent = expense.description || "-";
 
+                // category column
+
+                const categoryCell = document.createElement("td");
+                categoryCell.textContent=
+                    categoryNames[expense.category_id] || "Unknown";
+
 
                 // Amount Column
                 const amountCell = document.createElement("td");
@@ -376,6 +449,9 @@ async function loadExpenses() {
 
                     document.getElementById("editExpenseAmount").value =
                         expense.amount;
+
+                    document.getElementById("editExpenseCategory").value =
+                        expense.category_id;
 
                     // Show the Edit Expense Modal
                     editExpenseModal.style.display = "flex";
@@ -456,6 +532,7 @@ async function loadExpenses() {
                 // Add all columns inside the row
                 row.appendChild(titleCell);
                 row.appendChild(descriptionCell);
+                row.appendChild(categoryCell);
                 row.appendChild(amountCell);
                 row.appendChild(dateCell);
                 row.appendChild(updatedAtCell);
@@ -527,8 +604,20 @@ async function loadExpenses() {
 
 
 // Load expenses when the page opens
-loadExpenses();
-// Date filter event listeners
+async function initializeExpensesPage() {
+
+    // Load categories only if category dropdowns exist
+    if (expenseCategorySelect && editExpenseCategorySelect) {
+        await loadCategories();
+    }
+
+    // Load expenses on both Dashboard and Expenses pages
+    await loadExpenses();
+}
+
+initializeExpensesPage();
+
+initializeExpensesPage();// Date filter event listeners
 document.getElementById("startDate")?.addEventListener("change", searchExpenses);
 
 document.getElementById("endDate")?.addEventListener("change", searchExpenses);
