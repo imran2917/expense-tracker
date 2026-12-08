@@ -89,7 +89,7 @@
                 </div>
                 <div class = "search-container">
                     <input
-                        type="test"
+                        type="text"
                         id = "searchExpense"
                         placeholder="Search by title or description"
                         
@@ -113,6 +113,27 @@
     </button>
 
 </div>
+
+<!-- Expense Charts -->
+<section class="expense-charts-section">
+
+    <!-- Spending Trend Line Chart -->
+    <div class="chart-card">
+        <h3>Spending Trend</h3>
+        <div class="expense-chart-container">
+            <canvas id="expenseTrendChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Category-wise Spending Bar Chart -->
+    <div class="chart-card">
+        <h3>Category-wise Spending</h3>
+        <div class="expense-chart-container">
+            <canvas id="expenseCategoryChart"></canvas>
+        </div>
+    </div>
+
+</section>
 
 
 
@@ -300,8 +321,13 @@
 
     </div>
 
+    <!-- Chart.js Library-->
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
 
     <!-- JavaScript Files -->
+     <script src="js/expense-charts.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/expenses.js"></script>
 

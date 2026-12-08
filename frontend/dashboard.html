@@ -69,6 +69,18 @@
 
             </section>
 
+            <section class="charts-section">    
+                <div class="chart-card">
+                    <h2>Monthly Financial Overview</h2>
+                    <canvas id="monthlyExpenseChart"></canvas>
+
+                </div>
+                <div class="chart-card">
+                    <h2>Category-wise Expenses</h2>
+                    <canvas id="categoryExpenseChart">  </canvas>
+                </div>
+            </section>
+
 
             <!-- Expenses Section -->
             <section class="expenses-section">
@@ -102,7 +114,7 @@
 
                         <tbody id="expenseTableBody">
                             <tr>
-                                <td colspan="5" class="empty-message">
+                                <td colspan="7" class="empty-message">
                                     No expenses found.
                                 </td>
                             </tr>
@@ -242,6 +254,7 @@
                 <select id="editExpenseCategory" required>
                     <option value="" disabled selected>Select a category</option>
                 </select>
+            </div>
 
             <!-- Buttons -->
             <div class="modal-buttons">
@@ -265,6 +278,7 @@
     </div>
 
 </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="js/dashboard.js"></script>
 <script src="js/expenses.js"></script>
 </body>

@@ -1,6 +1,7 @@
 
 let selectedExpenseId = null;
 let categoryNames = {};
+let allExpenses = [];
 // Get both category dropdowns
 const expenseCategorySelect = document.getElementById("expenseCategory");
 const editExpenseCategorySelect = document.getElementById("editExpenseCategory");
@@ -240,6 +241,41 @@ function searchExpenses() {
     const startDate = document.getElementById("startDate")?.value || "";
     const endDate = document.getElementById("endDate")?.value || "";
 
+    // Filter the original expense data
+    const filteredExpenses = allExpenses.filter(function (expense) {
+
+        const title = expense.title.toLowerCase();
+        const description = (expense.description || "").toLowerCase();
+
+        const matchesSearch =
+            title.includes(searchValue) ||
+            description.includes(searchValue);
+
+        // Convert expense date to local YYYY-MM-DD
+        const date = new Date(expense.created_at);
+
+        const expenseDate = [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+
+        const matchesStartDate =
+            !startDate || expenseDate >= startDate;
+
+        const matchesEndDate =
+            !endDate || expenseDate <= endDate;
+
+        return matchesSearch && matchesStartDate && matchesEndDate;
+
+    });
+
+    // Get IDs of matching expenses
+    const filteredIds = new Set(
+        filteredExpenses.map(expense => expense.id)
+    );
+
+    // Show or hide table rows
     const rows = expenseTableBody.querySelectorAll("tr");
 
     rows.forEach(function (row) {
@@ -248,39 +284,17 @@ function searchExpenses() {
             return;
         }
 
-        const title = row.cells[0].textContent.toLowerCase();
-        const description = row.cells[1].textContent.toLowerCase();
-
-        // Search condition
-        const matchesSearch =
-            title.includes(searchValue) ||
-            description.includes(searchValue);
-
-        // Convert expense date to local YYYY-MM-DD
-        const date = new Date(row.dataset.date);
-
-        const expenseDate = [
-            date.getFullYear(),
-            String(date.getMonth() + 1).padStart(2, "0"),
-            String(date.getDate()).padStart(2, "0")
-        ].join("-");
-
-        // Date conditions
-        const matchesStartDate =
-            !startDate || expenseDate >= startDate;
-
-        const matchesEndDate =
-            !endDate || expenseDate <= endDate;
-
-        // Apply all conditions
-        const matches =
-            matchesSearch &&
-            matchesStartDate &&
-            matchesEndDate;
-
-        row.style.display = matches ? "" : "none";
+        row.style.display = filteredIds.has(Number(row.dataset.id))
+            ? ""
+            : "none";
 
     });
+
+    // Update both Expenses page charts
+    if (typeof updateExpenseCharts === "function") {
+        updateExpenseCharts(filteredExpenses, categoryNames);
+    }
+
 }
 // Date filter event listeners
 document.getElementById("startDate")?.addEventListener("change", searchExpenses);
@@ -348,6 +362,9 @@ async function loadExpenses() {
 
         // Get expenses from the response
         const expenses = result.data.expenses;
+        allExpenses = expenses;
+        window.updateMonthlyExpenseChart(expenses);
+        window.updateCategoryExpenseChart(expenses, categoryNames);
 
         // sort expenses from newest to oldest
         expenses.sort((a,b) =>
@@ -381,6 +398,7 @@ async function loadExpenses() {
 
                 // Create a new table row
                 const row = document.createElement("tr");
+                row.dataset.id = expense.id;
                 row.dataset.date = expense.created_at;
                 row.dataset.amount = expense.amount;
 
@@ -615,25 +633,9 @@ async function initializeExpensesPage() {
     await loadExpenses();
 }
 
-initializeExpensesPage();
 
 initializeExpensesPage();// Date filter event listeners
-document.getElementById("startDate")?.addEventListener("change", searchExpenses);
 
-document.getElementById("endDate")?.addEventListener("change", searchExpenses);
-
-
-// Clear all filters
-document.getElementById("clearFilters")?.addEventListener("click", function () {
-
-    document.getElementById("startDate").value = "";
-    document.getElementById("endDate").value = "";
-
-    searchExpense.value = "";
-
-    searchExpenses();
-
-});
 
 // Sorting functionality
 

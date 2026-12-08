@@ -1192,3 +1192,63 @@ td {
     background-color: #ffffff;
     color: #333333;
 }
+
+
+/* Dashboard Charts */
+
+.charts-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.chart-card {
+    height: 350px;
+    min-width: 0;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+}
+
+.chart-card canvas {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Expenses Page Charts */
+
+.expense-charts-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.expense-chart-container {
+    position: relative;
+    height: 270px;
+    width: 100%;
+}
+
+.expense-chart-container canvas {
+    max-width: 100%;
+}
+
+.expense-charts-section .chart-card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .expense-charts-section {
+        grid-template-columns: 1fr;
+    }
+}
