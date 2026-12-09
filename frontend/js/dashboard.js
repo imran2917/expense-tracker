@@ -249,3 +249,175 @@ window.updateCategoryExpenseChart = function (expenses, categoryNames) {
     });
 
 };
+
+
+
+// --------------------------------------------------
+// AI Current Month Prediction
+// --------------------------------------------------
+
+async function loadCurrentMonthPrediction() {
+
+    const predictionElement = document.getElementById(
+        "predictedMonthEnd"
+    );
+
+    const detailsElement = document.getElementById(
+        "currentMonthPredictionDetails"
+    );
+
+    // Get login token
+
+    const token = localStorage.getItem("access_token");
+
+    if (!token) {
+        predictionElement.textContent = "Login required";
+        detailsElement.textContent = "Please login again.";
+        return;
+    }
+
+    try {
+
+        // Request prediction from FastAPI
+
+        const response = await fetch(
+            "http://127.0.0.1:8000/expenses/predictions/current-month",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        // Check for API errors
+
+        if (!response.ok) {
+            throw new Error(
+                result.detail || "Unable to load prediction"
+            );
+        }
+
+        // Get prediction data
+
+        const prediction = result.data;
+
+        // Display predicted spending
+
+        predictionElement.textContent =
+            "Rs. " + Number(
+                prediction.predicted_month_end_spending
+            ).toFixed(2);
+
+        // Display current spending and remaining days
+
+        detailsElement.textContent =
+            "Spent: Rs. " +
+            Number(prediction.current_spending).toFixed(2) +
+            " | Days remaining: " +
+            prediction.days_remaining;
+
+        // update AI forecast Chart
+        updateCurrentMonthForecastChart(
+            Number(prediction.current_spending),
+            Number(prediction.predicted_month_end_spending)
+        )
+
+    } catch (error) {
+
+        console.error("Prediction error:", error);
+
+        predictionElement.textContent = "Unavailable";
+
+        detailsElement.textContent = error.message;
+    }
+}
+
+
+// Load prediction when dashboard opens
+
+loadCurrentMonthPrediction();
+
+
+// --------------------------------------------------
+// AI Current Month Forecast Chart
+// --------------------------------------------------
+
+let currentMonthForecastChart = null;
+
+
+function updateCurrentMonthForecastChart(
+    currentSpending,
+    predictedSpending
+) {
+
+    const chartCanvas = document.getElementById(
+        "currentMonthForecastChart"
+    );
+
+    if (!chartCanvas) {
+        return;
+    }
+
+    // Remove the previous chart
+
+    if (currentMonthForecastChart) {
+        currentMonthForecastChart.destroy();
+    }
+
+    // Create the comparison chart
+
+    currentMonthForecastChart = new Chart(chartCanvas, {
+
+        type: "bar",
+
+        data: {
+            labels: [
+                "Spent So Far",
+                "Predicted Month-End"
+            ],
+
+            datasets: [{
+                label: "Spending (Rs.)",
+
+                data: [
+                    currentSpending,
+                    predictedSpending
+                ],
+
+                backgroundColor: [
+                    "rgba(54, 162, 235, 0.7)",
+                    "rgba(75, 192, 120, 0.7)"
+                ],
+
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+
+                    title: {
+                        display: true,
+                        text: "Amount (Rs.)"
+                    }
+                }
+            }
+        }
+
+    });
+
+}
