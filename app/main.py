@@ -43,3 +43,8 @@ def root():
 
 # CORE Configurate 
 
+
+
+# AI Chatbot API
+from routers.chat import chat_router
+app.include_router(chat_router)
