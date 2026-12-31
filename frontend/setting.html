@@ -1,532 +1,131 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
-    <!-- Basic Page Configuration -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Page Title -->
     <title>Settings - Expense Tracker</title>
-
-    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
-
 </head>
 
 <body>
-
-    <!-- ===================================================== -->
-    <!-- MAIN DASHBOARD LAYOUT                                  -->
-    <!-- ===================================================== -->
-
     <div class="dashboard-layout">
-
-
-        <!-- ================================================= -->
-        <!-- MAIN SIDEBAR                                       -->
-        <!-- ================================================= -->
-
         <aside class="sidebar">
-
-            <!-- Application Logo -->
             <h2 class="logo">Expense<span>Tracker</span></h2>
-
-            <!-- Main Navigation Links -->
             <nav class="sidebar-nav">
-
                 <a href="dashboard.html">Dashboard</a>
-
                 <a href="expenses.html">Expenses</a>
-
-                <a href="reports.html">Reports</a>
                 <a href="categories.html">Categories</a>
-
-                <!-- Currently Active Page -->
+                <a href="reports.html">Reports</a>
                 <a href="setting.html" class="active">Settings</a>
-
             </nav>
-
-            <!-- Logout Button -->
-            <button id="logoutBtn" class="btn-danger">
-                Logout
-            </button>
-
+            <button id="logoutBtn" class="btn-danger">Logout</button>
         </aside>
 
-
-        <!-- ================================================= -->
-        <!-- MAIN CONTENT AREA                                   -->
-        <!-- ================================================= -->
-
         <main class="dashboard-main">
-
-
-            <!-- ============================================= -->
-            <!-- SETTINGS PAGE HEADER                           -->
-            <!-- ============================================= -->
-
             <header class="dashboard-header">
-
                 <div>
-
                     <h1>Settings</h1>
-
-                    <p>
-                        Manage your account and application preferences.
-                    </p>
-
+                    <p>Manage your account and application preferences.</p>
                 </div>
-
             </header>
 
-
-            <!-- ============================================= -->
-            <!-- SETTINGS LAYOUT                                 -->
-            <!-- ============================================= -->
-
             <section class="settings-layout">
-
-
-                <!-- ========================================= -->
-                <!-- SETTINGS NAVIGATION SIDEBAR                -->
-                <!-- ========================================= -->
-
                 <aside class="settings-sidebar">
-
                     <h3>Settings</h3>
-
-                    <!-- Buttons used to switch between settings sections -->
                     <nav class="settings-nav">
-
-
-                        <!-- Account & Profile Navigation -->
-                        <button type="button"
-                            class="settings-nav-item active"
-                            data-settings-section="profile">
-
-                            Account & Profile
-
+                        <button type="button" class="settings-nav-item active" data-settings-section="profile">
+                            Account &amp; Profile
                         </button>
-
-
-                        <!-- Preferences Navigation -->
-                        <button type="button"
-                            class="settings-nav-item"
-                            data-settings-section="preferences">
-
-                            Preferences
-
-                        </button>
-
-
-                        <!-- Notifications Navigation -->
-                        <button type="button"
-                            class="settings-nav-item"
-                            data-settings-section="notifications">
-
-                            Notifications
-
-                        </button>
-
-
-                        <!-- Appearance Navigation -->
-                        <button type="button"
-                            class="settings-nav-item"
-                            data-settings-section="appearance">
-
+                        <button type="button" class="settings-nav-item" data-settings-section="appearance">
                             Appearance
-
                         </button>
-
-
-                        <!-- Security & Privacy Navigation -->
-                        <button type="button"
-                            class="settings-nav-item"
-                            data-settings-section="security">
-
-                            Security & Privacy
-
-                        </button>
-
-
-                        <!-- Data & Storage Navigation -->
-                        <button type="button"
-                            class="settings-nav-item"
-                            data-settings-section="data">
-
-                            Data & Storage
-
-                        </button>
-
-
-                        <!-- Application Settings Navigation -->
-                        <button type="button"
-                            class="settings-nav-item"
-                            data-settings-section="application">
-
-                            Application Settings
-
-                        </button>
-
                     </nav>
-
                 </aside>
 
-
-                <!-- ========================================= -->
-                <!-- SETTINGS CONTENT CONTAINER                 -->
-                <!-- ========================================= -->
-
                 <div class="settings-content">
-
-
-                    <!-- ===================================== -->
-                    <!-- ACCOUNT & PROFILE SECTION             -->
-                    <!-- ===================================== -->
-
                     <section class="settings-section" id="profile">
-
-
-                        <!-- Section Heading -->
                         <div class="settings-section-header">
-
-                            <h2>Account & Profile</h2>
-
-                            <p>
-                                Manage your personal information
-                                and account details.
-                            </p>
-
+                            <h2>Account &amp; Profile</h2>
+                            <p>Manage your personal information and password.</p>
                         </div>
 
-
-                        <!-- ================================= -->
-                        <!-- PERSONAL INFORMATION CARD          -->
-                        <!-- ================================= -->
-
                         <div class="settings-card">
-
-
-                            <!-- Card Heading -->
                             <div class="settings-card-header">
-
                                 <h3>Personal Information</h3>
-
-                                <p>
-                                    Update your name and email address.
-                                </p>
-
+                                <p>Update your name and email address.</p>
                             </div>
-
-
-                            <!-- Personal Information Form -->
                             <form id="profileForm">
-
-
-                                <!-- Full Name Field -->
                                 <div class="form-group">
-
-                                    <label for="fullName">
-                                        Full Name
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        id="fullName"
-                                        name="fullName"
-                                        placeholder="Enter your full name"
-                                        autocomplete="name"
-                                        required
-                                    >
-
+                                    <label for="fullName">Full Name</label>
+                                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" required>
                                 </div>
-
-
-                                <!-- Email Address Field -->
                                 <div class="form-group">
-
-                                    <label for="email">
-                                        Email Address
-                                    </label>
-
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        placeholder="Enter your email address"
-                                        autocomplete="email"
-                                        required
-                                    >
-
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required>
                                 </div>
-
-
-                                <!-- Profile Picture Placeholder -->
-                                <div class="form-group">
-
-                                    <label>Profile Picture</label>
-
-                                    <p>
-                                        Profile picture management
-                                        can be added later.
-                                    </p>
-
-                                </div>
-
-
-                                <!-- Profile Update Feedback -->
-                                <div id="profileMessage"
-                                    class="settings-message"
-                                    role="status"
-                                    aria-live="polite">
-                                </div>
-
-
-                                <!-- Save Profile Button -->
+                                <div id="profileMessage" class="settings-message" role="status" aria-live="polite"></div>
                                 <div class="settings-actions">
-
-                                    <button
-                                        type="submit"
-                                        class="btn-primary">
-
-                                        Save Profile
-
-                                    </button>
-
+                                    <button type="submit" class="btn-primary">Save Profile</button>
                                 </div>
-
                             </form>
-
                         </div>
 
-
-                        <!-- ================================= -->
-                        <!-- CHANGE PASSWORD CARD              -->
-                        <!-- ================================= -->
-
                         <div class="settings-card">
-
-
-                            <!-- Card Heading -->
                             <div class="settings-card-header">
-
                                 <h3>Change Password</h3>
-
-                                <p>
-                                    Change your password to keep
-                                    your account secure.
-                                </p>
-
+                                <p>Update your password to keep your account secure.</p>
                             </div>
-
-
-                            <!-- Change Password Form -->
                             <form id="passwordForm">
-
-
-                                <!-- Current Password Field -->
                                 <div class="form-group">
-
-                                    <label for="currentPassword">
-                                        Current Password
-                                    </label>
-
-                                    <input
-                                        type="password"
-                                        id="currentPassword"
-                                        name="currentPassword"
-                                        placeholder="Enter your current password"
-                                        autocomplete="current-password"
-                                        required
-                                    >
-
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password" autocomplete="current-password" required>
                                 </div>
-
-
-                                <!-- New Password Field -->
                                 <div class="form-group">
-
-                                    <label for="newPassword">
-                                        New Password
-                                    </label>
-
-                                    <input
-                                        type="password"
-                                        id="newPassword"
-                                        name="newPassword"
-                                        placeholder="Enter your new password"
-                                        autocomplete="new-password"
-                                        minlength="8"
-                                        required
-                                    >
-
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" autocomplete="new-password" minlength="8" required>
                                 </div>
-
-
-                                <!-- Confirm New Password Field -->
                                 <div class="form-group">
-
-                                    <label for="confirmPassword">
-                                        Confirm New Password
-                                    </label>
-
-                                    <input
-                                        type="password"
-                                        id="confirmPassword"
-                                        name="confirmPassword"
-                                        placeholder="Confirm your new password"
-                                        autocomplete="new-password"
-                                        minlength="8"
-                                        required
-                                    >
-
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password" autocomplete="new-password" minlength="8" required>
                                 </div>
-
-
-                                <!-- Password Update Feedback -->
-                                <div id="passwordMessage"
-                                    class="settings-message"
-                                    role="status"
-                                    aria-live="polite">
-                                </div>
-
-
-                                <!-- Update Password Button -->
+                                <div id="passwordMessage" class="settings-message" role="status" aria-live="polite"></div>
                                 <div class="settings-actions">
-
-                                    <button
-                                        type="submit"
-                                        class="btn-primary">
-
-                                        Update Password
-
-                                    </button>
-
+                                    <button type="submit" class="btn-primary">Update Password</button>
                                 </div>
-
                             </form>
-
                         </div>
-
                     </section>
 
-
-                    <!-- ===================================== -->
-                    <!-- APPEARANCE SECTION                    -->
-                    <!-- ===================================== -->
-
-                    <section class="settings-section" id="appearance">
-
-
-                        <!-- Section Heading -->
+                    <section class="settings-section hidden" id="appearance">
                         <div class="settings-section-header">
-
                             <h2>Appearance</h2>
-
-                            <p>
-                                Customize the visual appearance
-                                of your Expense Tracker.
-                            </p>
-
+                            <p>Customize how Expense Tracker looks.</p>
                         </div>
-
-
-                        <!-- ================================= -->
-                        <!-- THEME SETTINGS CARD                -->
-                        <!-- ================================= -->
-
                         <div class="settings-card">
-
-
-                            <!-- Card Heading -->
                             <div class="settings-card-header">
-
                                 <h3>Theme</h3>
-
-                                <p>
-                                    Choose how your application looks.
-                                </p>
-
+                                <p>Choose Light, Dark, or follow your system preference.</p>
                             </div>
-
-
-                            <!-- ================================= -->
-                            <!-- THEME SELECTION                   -->
-                            <!-- ================================= -->
-
                             <div class="form-group">
-
-                                <label for="themeSelect">
-                                    Select Theme
-                                </label>
-
-
-                                <!--
-                                    Theme options:
-
-                                    light  = Light Mode
-                                    dark   = Dark Mode
-                                    system = Follow Operating System
-                                -->
-
+                                <label for="themeSelect">Select Theme</label>
                                 <select id="themeSelect">
-
-                                    <option value="light">
-                                        Light Mode
-                                    </option>
-
-                                    <option value="dark">
-                                        Dark Mode
-                                    </option>
-
-                                    <option value="system">
-                                        System Default
-                                    </option>
-
+                                    <option value="light">Light Mode</option>
+                                    <option value="dark">Dark Mode</option>
+                                    <option value="system">System Default</option>
                                 </select>
-
                             </div>
-
-
-                            <!-- Theme Change Feedback -->
-                            <div id="themeMessage"
-                                class="settings-message"
-                                role="status"
-                                aria-live="polite">
-                            </div>
-
+                            <div id="themeMessage" class="settings-message" role="status" aria-live="polite"></div>
                         </div>
-
                     </section>
-
-
                 </div>
-                <!-- END SETTINGS CONTENT -->
-
-
             </section>
-            <!-- END SETTINGS LAYOUT -->
-
-
         </main>
-        <!-- END MAIN CONTENT -->
-
-
     </div>
-    <!-- END DASHBOARD LAYOUT -->
-
-
-    <!-- ===================================================== -->
-    <!-- SETTINGS JAVASCRIPT                                   -->
-    <!-- ===================================================== -->
 
     <script src="js/theme.js"></script>
+    <script src="js/api.js"></script>
     <script src="js/settings.js"></script>
-
-
 </body>
 
 </html>

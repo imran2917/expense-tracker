@@ -1,12 +1,11 @@
+"""Configuration for the experimental multi-agent + RAG chatbot."""
+
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
-from dotenv import load_dotenv
+from core.config import get_settings
 
-# expense-tracker/ (project root) jahan .env rakhi hai
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-load_dotenv(PROJECT_ROOT / ".env")
+_settings = get_settings()
 
-MODEL_NAME = "openai/gpt-oss-20b"
+MODEL_NAME = _settings.groq_model
 RAG_PDF_PATH = Path(__file__).resolve().parent / "data" / "rag_guide.pdf"
-PAKISTAN_TIMEZONE = ZoneInfo("Asia/Karachi")
+PAKISTAN_TIMEZONE = _settings.timezone

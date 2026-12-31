@@ -56,74 +56,50 @@ Track daily expenses by category, explore spending trends and charts, export PDF
 ```text
 expense-tracker/
 ├── app/
-│   ├── main.py                      # FastAPI app, CORS, router registration
-│   ├── alembic.ini                  # Alembic configuration
-│   ├── alembic/
-│   │   ├── env.py                   # Uses app engine + User/Category/Expense metadata
-│   │   └── versions/                # Migration history
+│   ├── main.py                      # App factory (create_app), CORS, exception handlers
+│   ├── alembic.ini & alembic/       # Database migrations
 │   ├── core/
-│   │   ├── db.py                    # SQLAlchemy engine, SessionLocal, Base
-│   │   ├── dependencies.py          # Bearer JWT auth dependency (get_current_user)
-│   │   ├── jwt_helper.py            # Token creation & verification
-│   │   └── security.py              # Argon2 password hashing helpers
-│   ├── models/
-│   │   ├── user.py                  # User ORM model
-│   │   ├── category.py              # Category ORM model
-│   │   └── expense.py               # Expense ORM model
-│   ├── schemas/
-│   │   ├── api_response.py          # Generic {status, message, data} envelope
-│   │   ├── auth.py                  # Login request/response DTOs
-│   │   ├── category.py              # Category DTOs
-│   │   ├── expense.py               # Expense DTOs
-│   │   └── user.py                  # User & password DTOs
-│   ├── routers/
-│   │   ├── auth.py                  # POST /auth/ (JWT login)
-│   │   ├── user.py                  # /user/* (signup, legacy login, profile, password)
-│   │   ├── category.py              # /categories/* CRUD
-│   │   ├── expense.py               # /expenses/* CRUD + ML prediction endpoint
-│   │   └── chat.py                  # Active FinMate AI agent (/chat/, /chat/confirm-delete)
-│   ├── services/
-│   │   └── chat_bot/                # Experimental multi-agent + RAG LangGraph chatbot
-│   │       ├── config.py
-│   │       ├── state.py
-│   │       ├── tools.py
-│   │       ├── rag.py
-│   │       ├── agents.py
-│   │       ├── graph.py
-│   │       ├── chat.py
-│   │       └── data/rag_guide.pdf
-│   ├── repositories/                # Reserved (currently empty)
-│   └── migrate_sqlite_to_postgres.py # One-time SQLite -> PostgreSQL migration helper
+│   │   ├── config.py                # Centralized Settings (env, CORS, TZ, paths)
+│   │   ├── db.py                    # SQLAlchemy engine, SessionLocal, BASE, get_db
+│   │   ├── exceptions.py            # Domain exceptions -> HTTP JSON handlers
+│   │   ├── security.py              # Argon2 hashing + JWT create/verify
+│   │   ├── jwt_helper.py            # Backward-compatible re-export wrapper
+│   │   └── dependencies.py          # Bearer JWT get_current_user dependency
+│   ├── models/                      # ORM entities (User, Category, Expense)
+│   ├── schemas/                     # Pydantic DTOs + ApiResponse.ok(...) helper
+│   ├── repositories/                # Data Access Layer (User/Category/ExpenseRepository)
+│   ├── services/                    # Business Logic Layer
+│   │   ├── auth_service.py          # Signup, login, profile, password rules
+│   │   ├── category_service.py      # Category CRUD & protection rules
+│   │   ├── expense_service.py       # Expense CRUD, ownership, period summaries
+│   │   ├── prediction_service.py    # Lazy-loaded ML forecasting service
+│   │   ├── finmate/                 # Modular active FinMate AI agent
+│   │   │   ├── agent.py             # FinMateService facade & lazy agent creation
+│   │   │   ├── pending_store.py     # Thread-safe TTL store for delete confirmations
+│   │   │   ├── prompts.py           # Concise FinMate system prompt
+│   │   │   └── tools.py             # LangChain tools backed by services/repos
+│   │   └── chat_bot/                # Experimental multi-agent + RAG LangGraph workflow
+│   ├── routers/                     # Thin HTTP controllers (~15–70 lines each)
+│   └── migrate_sqlite_to_postgres.py
 ├── ml/
-│   ├── data/
-│   │   ├── raw/                     # Reserved (currently empty)
-│   │   └── processed/               # Generated CSVs (raw, monthly, features, train/test)
-│   ├── models/
-│   │   └── current_month_model.pkl  # Saved LinearRegression model artifact
-│   ├── notebooks/                   # Reserved (currently empty)
-│   └── scripts/
-│       ├── generate_historical_data.py
-│       ├── prepare_monthly_data.py
-│       ├── inspect_monthly_data.py
-│       ├── build_monthly_features.py
-│       ├── test_monthly_model.py
-│       └── current_month_predictor.py
+│   ├── data/processed/              # Generated CSV datasets
+│   ├── models/current_month_model.pkl
+│   └── scripts/                     # Modular training/backtest/prep scripts
 ├── frontend/
-│   ├── index.html                   # Login & signup
-│   ├── dashboard.html               # Summary cards, charts, forecast, recent expenses
-│   ├── expenses.html                # Full table, search, date filters, sort, charts
-│   ├── categories.html              # Category management
-│   ├── reports.html                 # Expense filtering & PDF export
-│   ├── setting.html                 # Profile, password & theme settings
-│   ├── css/style.css
+│   ├── *.html                       # Consistent nav, theme-aware pages
+│   ├── css/
+│   │   ├── style.css                # Clean responsive theme stylesheet
+│   │   └── chatbot.css              # Extracted theme-aware FinMate widget styles
 │   └── js/
+│       ├── api.js                   # Shared API client, auth guard, 401 handler, formatters
 │       ├── auth.js, login.js, signup.js
 │       ├── dashboard.js, expenses.js, expense-charts.js
 │       ├── categories.js, reports.js
-│       ├── settings.js, theme.js
-│       └── chatbot.js
-├── requirements.txt                 # Note: missing ML & LangChain packages (see CODE_AUDIT.md)
-├── CODE_AUDIT.md                    # Detailed bug report & refactoring hotspots
+│       └── settings.js, theme.js, chatbot.js
+├── tests/
+│   └── test_api.py                  # Unit + API integration tests (in-memory SQLite)
+├── requirements.txt
+├── CODE_AUDIT.md
 └── README.md
 ```
 
@@ -283,6 +259,13 @@ python -m uvicorn main:app --reload
 
 Backend URL: `http://127.0.0.1:8000`
 Swagger Docs: `http://127.0.0.1:8000/docs`
+
+### Run Automated Tests
+
+```bash
+source venv/bin/activate
+python -m unittest discover -s tests -v
+```
 
 ### Start Frontend (separate terminal)
 

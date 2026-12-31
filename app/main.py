@@ -1,50 +1,47 @@
+"""FastAPI application factory and router registration."""
+
 from fastapi import FastAPI
-from core.db import BASE, engine
-# TO IMPOLETE THE CORS ( CROSS ORIGING RESOURCE SHARING ) to to get the communicated betweenf frontend and the backend 
 from fastapi.middleware.cors import CORSMiddleware
 
-import models.user
-import models.expense
-import models.category
-app = FastAPI(title = "FastApi Backend")
-
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins = [
-        "http://127.0.0.1:5500",
-        "http://localhost:5500",
-        "http://0.0.0.0:5500"
-    ],
-    allow_credentials = True,
-    allow_methods = ["*"],
-    allow_headers = ["*"]
-)
-
-from routers.expense import expense_router
-app.include_router(expense_router)
-
-from routers.category import category_router
-app.include_router(category_router)
-
-from routers.user import user_router
-app.include_router(user_router)
-
-# authentication api
+import models.category  # noqa: F401 - register ORM metadata
+import models.expense  # noqa: F401
+import models.user  # noqa: F401
+from core.config import get_settings
+from core.exceptions import register_exception_handlers
 from routers.auth import auth_router
-app.include_router(auth_router)
-
-
-@app.get("/")
-def root():
-    return " Hi From Fast API"
-
-
-
-# CORE Configurate 
-
-
-
-# AI Chatbot API
+from routers.category import category_router
 from routers.chat import chat_router
-app.include_router(chat_router)
+from routers.expense import expense_router
+from routers.user import user_router
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    application = FastAPI(title=settings.app_title)
+
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    register_exception_handlers(application)
+
+    for router in (
+        auth_router,
+        user_router,
+        category_router,
+        expense_router,
+        chat_router,
+    ):
+        application.include_router(router)
+
+    @application.get("/", tags=["Health"])
+    def root() -> dict[str, str]:
+        return {"status": "ok", "service": settings.app_title}
+
+    return application
+
+
+app = create_app()

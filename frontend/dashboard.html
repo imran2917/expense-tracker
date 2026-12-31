@@ -6,6 +6,7 @@
     <title>Dashboard - Expense Tracker</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
 </head>
 
 <body>
@@ -80,16 +81,15 @@
             <section class="charts-section">    
                 <div class="chart-card">
                     <h2>Monthly Financial Overview</h2>
-                    <canvas id="monthlyExpenseChart"></canvas>
-
+                    <div class="chart-canvas-wrap"><canvas id="monthlyExpenseChart"></canvas></div>
                 </div>
                 <div class="chart-card">
                     <h2>Category-wise Expenses</h2>
-                    <canvas id="categoryExpenseChart">  </canvas>
+                    <div class="chart-canvas-wrap"><canvas id="categoryExpenseChart"></canvas></div>
                 </div>
                 <div class="chart-card">
                     <h2>Current Month Spending Forecast</h2>
-                    <canvas id="currentMonthForecastChart"></canvas>
+                    <div class="chart-canvas-wrap"><canvas id="currentMonthForecastChart"></canvas></div>
                 </div>
             </section>
 
@@ -292,6 +292,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="js/theme.js"></script>
+<script src="js/api.js"></script>
 <script src="js/dashboard.js"></script>
 <script src="js/expenses.js"></script>
 <script src="js/chatbot.js"></script>

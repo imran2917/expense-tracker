@@ -1,46 +1,26 @@
-const loginForm = document.getElementById("login-form");
-const loginMessage = document.getElementById("message");
+/* Login form handler. */
+(function () {
+    const form = document.getElementById("login-form");
+    const msg = document.getElementById("message");
 
-loginForm.addEventListener("submit", async function (event) {
+    form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
 
-    event.preventDefault();
-
-    const email = document.getElementById("login-email").value;
-    const password = document.getElementById("login-password").value;
-
-    try {
-
-        const response = await fetch("http://127.0.0.1:8000/auth/", {
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                email: email,
-                password: password
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            loginMessage.textContent = data.detail || "Login failed";
-            return;
+        try {
+            const data = await window.AppAPI.apiRequest("/auth/", {
+                method: "POST",
+                auth: false,
+                body: { email, password },
+            });
+            window.AppAPI.setToken(data.access_token);
+            msg.textContent = "Login successful!";
+            msg.className = "message-success";
+            window.location.href = "dashboard.html";
+        } catch (error) {
+            msg.textContent = error.message || "Unable to connect to server.";
+            msg.className = "message-error";
         }
-
-        localStorage.setItem("access_token", data.access_token);
-
-        loginMessage.textContent = "Login successful!";
-
-        window.location.href = "dashboard.html";
-
-    } catch (error) {
-
-        console.error("Login Error:", error);
-
-        loginMessage.textContent = "Unable to connect to server.";
-
-    }
-
-});
+    });
+})();

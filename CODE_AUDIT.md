@@ -72,7 +72,30 @@ Full end-to-end review covering **backend (`app/`)**, **Alembic migrations**, **
 
 ---
 
-## 2. Messy & Lengthy Code Hotspots
+## 2. Refactoring Completed (HLD & LLD)
+
+The original codebase (~10,000+ lines of source code) was refactored into a clean layered architecture:
+
+- **Backend HLD (Clean Layered Architecture):** `Router -> Service -> Repository -> Model` with centralized `core/config.py`, `core/exceptions.py`, `core/security.py`, `ApiResponse.ok(...)`, and `create_app()` factory in `app/main.py`.
+- **FinMate AI (`app/services/finmate/`):** Decomposed the 787-line `app/routers/chat.py` into `prompts.py`, thread-safe TTL `pending_store.py`, `tools.py`, and lazy-initialized `agent.py`. `app/routers/chat.py` is now 37 lines.
+- **ML Inference (`app/services/prediction_service.py`):** Lazy-loaded cached `joblib` model with clean error handling (no longer crashes server startup if missing).
+- **Frontend DRY & Modularity:** Added `frontend/js/api.js` (single base URL, Bearer token injection, 401 redirect, PKR/date formatters), extracted `frontend/css/chatbot.css` with dark-mode support, slimmed `frontend/css/style.css`, added working tab switching on `setting.html`, made `reports.js` honor active filters and include Category, and wrapped dashboard canvases in `.chart-canvas-wrap`.
+- **ML Pipeline (`ml/scripts/`):** Deduplicated backtest/evaluation loops, standardized UTC handling in `prepare_monthly_data.py`, and added `if __name__ == "__main__":` guards.
+- **Automated Tests (`tests/test_api.py`):** Added `unittest` + `TestClient` suite covering auth, default categories, category protection, expense CRUD, IDOR isolation, `PendingDeletionStore` TTL expiry, and `month_bounds()`.
+
+### Remaining Open Items (Require User Decision / Schema Migration)
+
+- Add `SECRET_KEY` (32+ random bytes) to `.env` and remove the dev fallback in `app/core/config.py`.
+- Fix Alembic baseline migration `c9ebdd8aaada` (empty) and `f7f314bf7a8f` (`DELETE FROM expense`).
+- Update `requirements.txt` to include ML and LangChain/LangGraph packages.
+- Remove tracked stray files (`=`, `.venv`, `*.save`) and legacy SQLite backups (`app/*.db`).
+- Unify `app/services/finmate/` and experimental `app/services/chat_bot/`.
+- Decide whether to remove legacy JWT-less `POST /user/login`.
+- Migrate `User.created_at` to timezone-aware UTC and `Expense.amount` to `Numeric(12, 2)`.
+
+---
+
+## 2b. Original Messy & Lengthy Code Hotspots (Pre-Refactor Reference)
 
 Sorted roughly by maintenance impact:
 

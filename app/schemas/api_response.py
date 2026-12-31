@@ -1,7 +1,15 @@
+"""Standard API response envelope."""
+
+from typing import Any, Optional
+
 from pydantic import BaseModel
-from typing import Optional
+
 
 class ApiResponse(BaseModel):
-    status : str
-    message : str
-    data : Optional[dict] = None
+    status: str = "Success"
+    message: str
+    data: Optional[dict[str, Any]] = None
+
+    @classmethod
+    def ok(cls, message: str, data: dict[str, Any] | None = None) -> "ApiResponse":
+        return cls(status="Success", message=message, data=data)
