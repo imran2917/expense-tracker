@@ -1,27 +1,38 @@
 from datetime import datetime, timedelta, timezone
+import os
+import warnings
+from dotenv import load_dotenv
 from jose import jwt
 from fastapi import HTTPException, status
 
-# Three Valirabe 
-SECRET_KEY = "lkasdhfudepajdfenkdoeakpdfy"
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_TIME = 30
+load_dotenv()
+
+_ENV_SECRET_KEY = os.getenv("SECRET_KEY")
+if not _ENV_SECRET_KEY:
+    warnings.warn(
+        "SECRET_KEY is not set in environment; using insecure dev fallback. "
+        "Add SECRET_KEY to .env before deploying.",
+        stacklevel=2,
+    )
+SECRET_KEY = _ENV_SECRET_KEY or "lkasdhfudepajdfenkdoeakpdfy"
+ALGORITHM = os.getenv("ALGORITHM", "HS256")
+ACCESS_TOKEN_EXPIRE_TIME = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
 
 
 # Create Access Token
 
-def create_access_token(data: dict, expires_dalta: timedelta | None = None):
+def create_access_token(data: dict, expires_delta: timedelta | None = None):
     to_encode = data.copy()
-    if expires_dalta:
-        expire = datetime.now(timezone.utc) + expires_dalta
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
     else:
-        expire = datetime.now(timezone.utc) + timedelta(minutes = ACCESS_TOKEN_EXPIRE_TIME)
+        expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_TIME)
 
     to_encode.update({
-        "exp" : expire 
+        "exp": expire
     })
 
-    encoded_token = jwt.encode(to_encode, SECRET_KEY, algorithm = ALGORITHM, )
+    encoded_token = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encoded_token
 
 def verify_token_access(token: str):

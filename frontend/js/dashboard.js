@@ -1,12 +1,10 @@
 
-console.log("Dashboard JavaScript is loaded!");
 const logoutBtn = document.getElementById("logoutBtn");
 
-logoutBtn.addEventListener("click", function () {
-    // LocalStorage clear karein
-    localStorage.clear();
-    
-    // Login page par wapas bhej dein
+logoutBtn?.addEventListener("click", function () {
+    // Preserve theme preference while clearing auth token
+    localStorage.removeItem("access_token");
+
     window.location.href = "index.html";
 });
 
@@ -19,13 +17,17 @@ const closeAddModal = document.getElementById("closeAddModal");
 
 
 // Open Add Expense Modal
-addExpenseBtn.addEventListener("click", function () {
-    addExpenseModal.style.display = "flex";
+addExpenseBtn?.addEventListener("click", function () {
+    if (addExpenseModal) {
+        addExpenseModal.style.display = "flex";
+    }
 });
 
 // Close Add Expense Modal
-closeAddModal.addEventListener("click", function () {
-    addExpenseModal.style.display = "none";
+closeAddModal?.addEventListener("click", function () {
+    if (addExpenseModal) {
+        addExpenseModal.style.display = "none";
+    }
 });
 
 
@@ -265,6 +267,10 @@ async function loadCurrentMonthPrediction() {
     const detailsElement = document.getElementById(
         "currentMonthPredictionDetails"
     );
+
+    if (!predictionElement || !detailsElement) {
+        return;
+    }
 
     // Get login token
 

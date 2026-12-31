@@ -244,125 +244,205 @@ if (token) {
 
     });
 
-}
 
-// --------------------------------------------------
-// Display chat messages
-// --------------------------------------------------
+    // --------------------------------------------------
+    // Display chat messages
+    // --------------------------------------------------
 
-const messagesBox = document.getElementById("finmate-messages");
-
-
-function addChatMessage(message, sender) {
-
-    const messageElement = document.createElement("div");
-
-    messageElement.classList.add("finmate-message");
-
-    if (sender === "user") {
-
-        messageElement.classList.add("finmate-user-message");
-
-    } else {
-
-        messageElement.classList.add("finmate-bot-message");
-
-    }
-
-    messageElement.textContent = message;
-
-    messagesBox.appendChild(messageElement);
-
-    messagesBox.scrollTop = messagesBox.scrollHeight;
-}
-
-// --------------------------------------------------
-// Send messages to FinMate AI
-// --------------------------------------------------
-
-const chatbotForm = document.getElementById("finmate-chat-form");
-
-const chatbotInput = document.getElementById("finmate-input");
-
-const sendButton = document.getElementById("finmate-send");
+    const messagesBox = document.getElementById("finmate-messages");
 
 
-chatbotForm.addEventListener("submit", async function(event) {
+    function addChatMessage(message, sender) {
 
-    event.preventDefault();
+        const messageElement = document.createElement("div");
 
-    const message = chatbotInput.value.trim();
+        messageElement.classList.add("finmate-message");
 
-    if (!message) {
-        return;
-    }
+        if (sender === "user") {
 
-    // Display user message
+            messageElement.classList.add("finmate-user-message");
 
-    addChatMessage(message, "user");
+        } else {
 
-    chatbotInput.value = "";
+            messageElement.classList.add("finmate-bot-message");
 
-    sendButton.disabled = true;
-    sendButton.textContent = "Sending...";
-
-
-    try {
-
-        // Send message to FastAPI
-
-        const response = await fetch(
-            "http://127.0.0.1:8000/chat/",
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": "Bearer " + token
-                },
-
-                body: JSON.stringify({
-                    message: message
-                })
-            }
-        );
-
-
-        const result = await response.json();
-
-        // Check backend response
-
-        if (!response.ok) {
-            throw new Error(
-                result.detail || "Message could not be processed."
-            );
         }
 
-        // Display AI response
+        messageElement.textContent = message;
 
-        addChatMessage(result.reply, "bot");
+        messagesBox.appendChild(messageElement);
 
+        messagesBox.scrollTop = messagesBox.scrollHeight;
     }
 
-    catch (error) {
 
-        console.error("FinMate Error:", error);
+    function showDeleteConfirmation(pending) {
 
-        addChatMessage(
-            "Sorry, something went wrong: " + error.message,
-            "bot"
-        );
+        const existing = document.getElementById("finmate-delete-confirm");
+        if (existing) {
+            existing.remove();
+        }
 
+        const box = document.createElement("div");
+        box.id = "finmate-delete-confirm";
+        box.className = "finmate-message finmate-bot-message";
+        box.style.display = "flex";
+        box.style.flexDirection = "column";
+        box.style.gap = "8px";
+
+        const text = document.createElement("div");
+        text.textContent = `Confirm delete: ${pending.title} (Rs. ${Number(pending.amount).toLocaleString()})?`;
+
+        const btnRow = document.createElement("div");
+        btnRow.style.display = "flex";
+        btnRow.style.gap = "8px";
+
+        const confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.textContent = "Confirm Delete";
+        confirmBtn.style.cssText = "background:#dc2626;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;";
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.textContent = "Cancel";
+        cancelBtn.style.cssText = "background:#6b7280;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;";
+
+        async function sendConfirmation(confirmed) {
+            confirmBtn.disabled = true;
+            cancelBtn.disabled = true;
+
+            try {
+                const res = await fetch("http://127.0.0.1:8000/chat/confirm-delete", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify({ confirmed })
+                });
+
+                const data = await res.json();
+                box.remove();
+
+                if (!res.ok) {
+                    throw new Error(data.detail || "Unable to process confirmation.");
+                }
+
+                addChatMessage(data.message, "bot");
+
+                if (confirmed && typeof loadExpenses === "function") {
+                    await loadExpenses();
+                }
+            } catch (error) {
+                box.remove();
+                addChatMessage("Sorry, something went wrong: " + error.message, "bot");
+            }
+        }
+
+        confirmBtn.addEventListener("click", () => sendConfirmation(true));
+        cancelBtn.addEventListener("click", () => sendConfirmation(false));
+
+        btnRow.appendChild(confirmBtn);
+        btnRow.appendChild(cancelBtn);
+        box.appendChild(text);
+        box.appendChild(btnRow);
+        messagesBox.appendChild(box);
+        messagesBox.scrollTop = messagesBox.scrollHeight;
     }
 
-    finally {
+    // --------------------------------------------------
+    // Send messages to FinMate AI
+    // --------------------------------------------------
 
-        sendButton.disabled = false;
+    const chatbotForm = document.getElementById("finmate-chat-form");
 
-        sendButton.textContent = "Send";
+    const chatbotInput = document.getElementById("finmate-input");
 
-        chatbotInput.focus();
+    const sendButton = document.getElementById("finmate-send");
 
-    }
 
-});
+    chatbotForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const message = chatbotInput.value.trim();
+
+        if (!message) {
+            return;
+        }
+
+        // Display user message
+
+        addChatMessage(message, "user");
+
+        chatbotInput.value = "";
+
+        sendButton.disabled = true;
+        sendButton.textContent = "Sending...";
+
+
+        try {
+
+            // Send message to FastAPI
+
+            const response = await fetch(
+                "http://127.0.0.1:8000/chat/",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+
+                    body: JSON.stringify({
+                        message: message
+                    })
+                }
+            );
+
+
+            const result = await response.json();
+
+            // Check backend response
+
+            if (!response.ok) {
+                throw new Error(
+                    result.detail || "Message could not be processed."
+                );
+            }
+
+            // Display AI response
+
+            addChatMessage(result.reply, "bot");
+
+            if (result.pending_deletion) {
+                showDeleteConfirmation(result.pending_deletion);
+            }
+
+        }
+
+        catch (error) {
+
+            console.error("FinMate Error:", error);
+
+            addChatMessage(
+                "Sorry, something went wrong: " + error.message,
+                "bot"
+            );
+
+        }
+
+        finally {
+
+            sendButton.disabled = false;
+
+            sendButton.textContent = "Send";
+
+            chatbotInput.focus();
+
+        }
+
+    });
+
+}

@@ -1,5 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field 
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class CategoryRequestDto(BaseModel):
@@ -15,4 +14,4 @@ class CategoryResponseDto(BaseModel):
 
     id: int
     name: str
-    is_default : bool
+    is_default: bool

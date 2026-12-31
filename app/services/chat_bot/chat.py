@@ -6,8 +6,8 @@ from core.db import get_db
 from core.dependencies import get_current_user
 from models.user import User
 
-from app.services.chat_bot.graph import build_chat_graph
-from app.services.chat_bot.state import ExpenseAgentContext
+from services.chat_bot.graph import build_chat_graph
+from services.chat_bot.state import ExpenseAgentContext
 
 chat_router = APIRouter(
     prefix="/chat",

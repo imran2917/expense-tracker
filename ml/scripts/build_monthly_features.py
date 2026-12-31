@@ -1,30 +1,8 @@
 
 from pathlib import Path
-
 import pandas as pd
 
-# --------------------------------------------------
-# 1. Load complete features dataset
-# --------------------------------------------------
 
-from pathlib import Path
-import pandas as pd
-
-from sklearn.linear_model import LinearRegression
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import mean_absolute_error
-
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-
-DATA_PATH = PROJECT_ROOT / "ml" / "data" / "processed"
-
-features_df = pd.read_csv(
-    DATA_PATH / "monthly_features.csv"
-)
-
-print("Features dataset loaded successfully!")
-print("Dataset shape:", features_df.shape)
 # --------------------------------------------------
 # 1. Project paths
 # --------------------------------------------------

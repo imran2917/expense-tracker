@@ -63,6 +63,12 @@ signupForm.addEventListener("submit", async function (event) {
             signupForm.reset();
             document.getElementById("login-form").classList.remove("hidden");
             document.getElementById("signup-form").classList.add("hidden");
+            document.getElementById("form-title").textContent = "Welcome Back";
+            document.getElementById("form-description").textContent = "Please enter your details to login.";
+            document.getElementById("switch-description").textContent = "Don't have an account?";
+            document.getElementById("switch-button").textContent = "Sign Up";
+            message.textContent = "";
+            message.className = "";
 
         } else {
 

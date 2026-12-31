@@ -17,7 +17,6 @@ from pydantic import BaseModel
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from langchain_ollama import ChatOllama
 from langchain_groq import ChatGroq
 from langchain.tools import tool, ToolRuntime
 from langchain.agents import create_agent

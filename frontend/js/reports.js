@@ -65,5 +65,3 @@ document.getElementById("generateReport")?.addEventListener("click", async funct
         alert("Unable to generate PDF.");
     }
 });
-
-console.log("Expenses.js file is here !!");

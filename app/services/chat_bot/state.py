@@ -6,8 +6,8 @@ from sqlalchemy.orm import Session
 
 
 @dataclass
-class ExpenseAgentCotnext:
-    user_id : int 
+class ExpenseAgentContext:
+    user_id: int
     db: Session
 
 #shard state of the graph 

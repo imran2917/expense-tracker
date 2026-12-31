@@ -1,761 +1,320 @@
 # Personal Expense Tracker
 
-A web-based Personal Expense Tracker built with **FastAPI, Python, SQLAlchemy, HTML, CSS, and JavaScript**. The application helps users manage their personal expenses, monitor spending activities, and understand their financial habits.
+A full-stack **Personal Expense Tracker** built with **FastAPI, PostgreSQL, SQLAlchemy, Alembic, Vanilla HTML/CSS/JS, Scikit-learn, and LangChain/LangGraph**.
 
-The long-term goal is to evolve this project into a scalable **Personal Finance Management System** with category management, financial analytics, interactive visualizations, and Machine Learning capabilities.
+Track daily expenses by category, explore spending trends and charts, export PDF reports, forecast month-end spending with a trained ML model, and chat with **FinMate AI** — a personalized assistant that understands English, Urdu, and Roman Urdu.
 
 ---
 
 ## Table of Contents
 
-1. [Project Overview](#project-overview)
-2. [Project Objectives](#project-objectives)
-3. [Features](#features)
-4. [Technology Stack](#technology-stack)
-5. [Project Architecture](#project-architecture)
-6. [Project Structure](#project-structure)
-7. [Database Design](#database-design)
-8. [Installation and Setup](#installation-and-setup)
+1. [Features](#features)
+2. [Tech Stack](#tech-stack)
+3. [Architecture & Project Structure](#architecture--project-structure)
+4. [Database Schema & Migrations](#database-schema--migrations)
+5. [API Endpoints](#api-endpoints)
+6. [Machine Learning Forecasting](#machine-learning-forecasting)
+7. [FinMate AI Chatbot](#finmate-ai-chatbot)
+8. [Installation & Setup](#installation--setup)
 9. [Running the Application](#running-the-application)
-10. [Authentication and Security](#authentication-and-security)
-11. [Machine Learning Roadmap](#machine-learning-roadmap)
-12. [Data Analytics and Visualization](#data-analytics-and-visualization)
-13. [Development Roadmap](#development-roadmap)
-14. [Future Improvements](#future-improvements)
-15. [Contributing](#contributing)
-16. [License](#license)
+10. [Known Limitations & Code Audit](#known-limitations--code-audit)
+11. [Roadmap](#roadmap)
 
 ---
 
-## 1. Project Overview
+## Features
 
-Managing personal finances requires understanding where money is being spent, identifying spending patterns, and making informed financial decisions.
-
-This project aims to provide a centralized platform where users can:
-
-- Record and manage daily expenses.
-- View their expense history.
-- Search, filter, and sort transactions.
-- Monitor recent financial activities.
-- Analyze spending patterns through visualizations.
-- Receive intelligent financial insights using Machine Learning in future versions.
-
-The application follows a modular architecture so that new functionality can be introduced without unnecessarily modifying existing components.
-
-## 2. Project Objectives
-
-The primary objectives are:
-
-- Develop a user-friendly personal expense management system.
-- Implement secure user authentication and authorization.
-- Maintain user-specific financial records.
-- Design a relational database structure.
-- Separate frontend, backend, business logic, and data access responsibilities.
-- Introduce financial analytics and data visualization.
-- Integrate Machine Learning algorithms for intelligent expense analysis.
-- Follow maintainable and scalable software design principles.
-
-## 3. Features
-
-### Implemented Features
-
-| Feature | Description | Status |
+| Feature | Status | Details |
 |---|---|---|
-| User Registration | Create a new user account | Implemented |
-| User Login | Authenticate registered users | Implemented |
-| JWT Authentication | Token-based authentication | Implemented |
-| Expense Creation | Add new expense records | Implemented |
-| Expense Listing | Retrieve user-specific expenses | Implemented |
-| Expense Details | Retrieve individual expenses | Implemented |
-| Expense Updating | Modify existing expenses | Implemented |
-| Expense Deletion | Delete expense records | Implemented |
-| Expense Search | Search by title and description | Implemented |
-| Expense Sorting | Sort expenses by date and amount | Implemented |
-| Dashboard | Display recent expenses and summaries | Implemented |
-| Profile Settings | Manage account information | Partially implemented |
-| Appearance Settings | Light, Dark, and System themes | In progress |
-
-### Planned Features
-
-| Feature | Description |
-|---|---|
-| PostgreSQL Migration | Migrate the current SQLite database to PostgreSQL |
-| Category Management | Create, update, and delete expense categories |
-| Category Assignment | Associate expenses with categories |
-| Category Filtering | Filter expenses by category |
-| Financial Reports | Generate detailed spending reports |
-| Monthly Analytics | Analyze monthly spending patterns |
-| Interactive Charts | Display financial insights through charts |
-| Automatic Categorization | Predict expense categories using ML |
-| Expense Forecasting | Estimate future spending |
-| Anomaly Detection | Identify unusual spending activities |
-| Model Evaluation | Measure and compare ML model performance |
+| User Signup & Login | Implemented | Argon2 password hashing + JWT bearer auth |
+| Default & Custom Categories | Implemented | 8 default categories auto-created per user; custom CRUD protected from deleting in-use categories |
+| Expense CRUD | Implemented | Create, list, view, edit, delete with per-user isolation |
+| Search, Date Filter & Sort | Implemented | Client-side search (title/description), date range filter, sort by date/amount |
+| Interactive Charts | Implemented | Monthly overview bar chart, category doughnut chart, spending trend line chart, category horizontal bar chart, current-month forecast chart (Chart.js) |
+| PDF Report Export | Implemented | Export expenses to `expenses-report.pdf` via jsPDF + AutoTable |
+| Profile & Password Settings | Implemented | Update name/email and change password |
+| Light / Dark / System Theme | Implemented | Saved in `localStorage` across pages (preserved on logout) |
+| ML Month-End Spending Forecast | Implemented | Scikit-learn `LinearRegression` trained on historical daily snapshots |
+| FinMate AI Chatbot | Implemented | Groq-powered agent (`openai/gpt-oss-20b`) with tool calling for summaries, listing, adding, updating, and confirmed deletion in English, Urdu & Roman Urdu |
+| Multi-Agent + RAG Chatbot | Experimental / WIP | Graph-based router (`database` / `rag` / `both`) in `app/services/chat_bot/` (not yet wired into `app/main.py`) |
 
 ---
 
-## 4. Technology Stack
+## Tech Stack
 
-### Backend
-
-- **Python:** Main programming language.
-- **FastAPI:** Backend framework for REST API development.
-- **SQLAlchemy:** Object Relational Mapper (ORM).
-- **SQLite:** Current development database.
-- **PostgreSQL:** Planned relational database.
-- **JWT:** Token-based authentication.
-- **Argon2:** Password hashing.
-
-### Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-
-### Machine Learning and Data Analytics (Planned)
-
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Seaborn
-- Joblib
-
-### Development Tools
-
-- Git and GitHub
-- Visual Studio Code
-- Linux / Pop!_OS
-- Python Virtual Environment
+- **Backend:** Python 3.12+, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, Uvicorn
+- **Database:** PostgreSQL (`psycopg` 3 driver); legacy SQLite backups remain in `app/`
+- **Auth & Security:** `python-jose` (HS256 JWT), `argon2-cffi` (password hashing), `python-dotenv`
+- **Machine Learning:** `pandas`, `scikit-learn`, `joblib`
+- **AI / Chatbot:** `langchain`, `langchain-groq`, `langchain-openai`, `langchain-community`, `langgraph`, `pypdf`
+- **Frontend:** HTML5, CSS3 (CSS variables for theming), Vanilla JavaScript, Chart.js, jsPDF + AutoTable
 
 ---
 
-## 5. Project Architecture
-
-The project follows a **Modular Monolith Architecture**.
-
-Instead of initially splitting the application into multiple independent services, the backend will be organized into separate modules with clearly defined responsibilities.
-
-### High-Level Architecture
-
-```text
-                 FRONTEND
-           HTML / CSS / JavaScript
-                      |
-                      |
-                 REST API
-                      |
-                      v
-              FASTAPI BACKEND
-                      |
-          +-----------+-----------+
-          |           |           |
-          v           v           v
-       Routers     Services   Schemas
-          |           |
-          |           v
-          |      Repositories
-          |           |
-          +-----------+
-                      |
-                      v
-                 DATABASE
-             PostgreSQL (Planned)
-                      |
-                      |
-              ANALYTICS MODULE
-                      |
-                      v
-              MACHINE LEARNING
-                      |
-          +-----------+-----------+
-          |           |           |
-          v           v           v
-      Training   Evaluation   Inference
-          |                       |
-          +-----------+-----------+
-                      |
-                      v
-              FINANCIAL INSIGHTS
-```
-
-### Architectural Responsibilities
-
-| Layer | Responsibility |
-|---|---|
-| Routers | Handle incoming HTTP requests and responses |
-| Schemas | Validate request and response data |
-| Models | Define database entities and relationships |
-| Services | Implement business logic |
-| Repositories | Handle database operations |
-| Core | Manage shared application configuration and infrastructure |
-| ML Module | Handle data preparation, model training, evaluation, and prediction |
-
-This separation helps maintain the application as its functionality grows.
-
----
-
-## 6. Project Structure
-
-The following is the target structure as the project evolves. Not all directories have been implemented yet.
+## Architecture & Project Structure
 
 ```text
 expense-tracker/
-│
 ├── app/
-│   │
-│   ├── main.py
-│   │
+│   ├── main.py                      # FastAPI app, CORS, router registration
+│   ├── alembic.ini                  # Alembic configuration
+│   ├── alembic/
+│   │   ├── env.py                   # Uses app engine + User/Category/Expense metadata
+│   │   └── versions/                # Migration history
 │   ├── core/
-│   │   ├── config.py
-│   │   ├── database.py
-│   │   └── security.py
-│   │
+│   │   ├── db.py                    # SQLAlchemy engine, SessionLocal, Base
+│   │   ├── dependencies.py          # Bearer JWT auth dependency (get_current_user)
+│   │   ├── jwt_helper.py            # Token creation & verification
+│   │   └── security.py              # Argon2 password hashing helpers
 │   ├── models/
-│   │   ├── user.py
-│   │   ├── expense.py
-│   │   └── category.py
-│   │
+│   │   ├── user.py                  # User ORM model
+│   │   ├── category.py              # Category ORM model
+│   │   └── expense.py               # Expense ORM model
 │   ├── schemas/
-│   │   ├── user.py
-│   │   ├── expense.py
-│   │   └── category.py
-│   │
+│   │   ├── api_response.py          # Generic {status, message, data} envelope
+│   │   ├── auth.py                  # Login request/response DTOs
+│   │   ├── category.py              # Category DTOs
+│   │   ├── expense.py               # Expense DTOs
+│   │   └── user.py                  # User & password DTOs
 │   ├── routers/
-│   │   ├── auth.py
-│   │   ├── expenses.py
-│   │   ├── categories.py
-│   │   └── analytics.py
-│   │
+│   │   ├── auth.py                  # POST /auth/ (JWT login)
+│   │   ├── user.py                  # /user/* (signup, legacy login, profile, password)
+│   │   ├── category.py              # /categories/* CRUD
+│   │   ├── expense.py               # /expenses/* CRUD + ML prediction endpoint
+│   │   └── chat.py                  # Active FinMate AI agent (/chat/, /chat/confirm-delete)
 │   ├── services/
-│   │   ├── expense_service.py
-│   │   ├── category_service.py
-│   │   └── analytics_service.py
-│   │
-│   ├── repositories/
-│   │   ├── expense_repository.py
-│   │   └── category_repository.py
-│   │
-│   └── ml/
-│
+│   │   └── chat_bot/                # Experimental multi-agent + RAG LangGraph chatbot
+│   │       ├── config.py
+│   │       ├── state.py
+│   │       ├── tools.py
+│   │       ├── rag.py
+│   │       ├── agents.py
+│   │       ├── graph.py
+│   │       ├── chat.py
+│   │       └── data/rag_guide.pdf
+│   ├── repositories/                # Reserved (currently empty)
+│   └── migrate_sqlite_to_postgres.py # One-time SQLite -> PostgreSQL migration helper
 ├── ml/
-│   │
 │   ├── data/
-│   │   ├── raw/
-│   │   └── processed/
-│   │
-│   ├── notebooks/
-│   │   └── exploratory_analysis.ipynb
-│   │
-│   ├── preprocessing/
-│   ├── features/
-│   ├── training/
-│   ├── evaluation/
+│   │   ├── raw/                     # Reserved (currently empty)
+│   │   └── processed/               # Generated CSVs (raw, monthly, features, train/test)
 │   ├── models/
-│   │   └── artifacts/
-│   ├── inference/
-│   └── experiments/
-│
+│   │   └── current_month_model.pkl  # Saved LinearRegression model artifact
+│   ├── notebooks/                   # Reserved (currently empty)
+│   └── scripts/
+│       ├── generate_historical_data.py
+│       ├── prepare_monthly_data.py
+│       ├── inspect_monthly_data.py
+│       ├── build_monthly_features.py
+│       ├── test_monthly_model.py
+│       └── current_month_predictor.py
 ├── frontend/
-│   │
-│   ├── css/
-│   │   └── style.css
-│   │
-│   ├── js/
-│   │   ├── dashboard.js
-│   │   ├── expenses.js
-│   │   ├── settings.js
-│   │   └── theme.js
-│   │
-│   ├── index.html
-│   ├── dashboard.html
-│   ├── expenses.html
-│   ├── reports.html
-│   └── settings.html
-│
-├── alembic/
-├── tests/
-├── requirements.txt
-├── .env
-├── .gitignore
+│   ├── index.html                   # Login & signup
+│   ├── dashboard.html               # Summary cards, charts, forecast, recent expenses
+│   ├── expenses.html                # Full table, search, date filters, sort, charts
+│   ├── categories.html              # Category management
+│   ├── reports.html                 # Expense filtering & PDF export
+│   ├── setting.html                 # Profile, password & theme settings
+│   ├── css/style.css
+│   └── js/
+│       ├── auth.js, login.js, signup.js
+│       ├── dashboard.js, expenses.js, expense-charts.js
+│       ├── categories.js, reports.js
+│       ├── settings.js, theme.js
+│       └── chatbot.js
+├── requirements.txt                 # Note: missing ML & LangChain packages (see CODE_AUDIT.md)
+├── CODE_AUDIT.md                    # Detailed bug report & refactoring hotspots
 └── README.md
 ```
 
-**Note:** The ML module is intended to be maintained independently from the core application logic. It will initially run within the same Python project rather than as a separate microservice.
+---
+
+## Database Schema & Migrations
+
+The application uses **PostgreSQL** via SQLAlchemy (`DATABASE_URL` loaded from `.env`).
+
+- **`users`**: `id`, `name`, `username` (unique), `email` (unique), `hashed_password`, `created_at`
+- **`categories`**: `id`, `name`, `user_id` (FK → `users.id`), `is_default`
+- **`expense`**: `id`, `title`, `description`, `show`, `amount`, `created_at`, `updated_at`, `user_id` (FK → `users.id`), `category_id` (FK → `categories.id`)
+
+Default categories created on signup: `Food`, `Transport`, `Shopping`, `Bills`, `Health`, `Education`, `Entertainment`, `Other`.
+
+> **Migration Warning:** Initial Alembic revision `c9ebdd8aaada` is currently empty (`pass`), and revision `f7f314bf7a8f` runs `DELETE FROM expense`. Do **not** run `alembic upgrade head` blindly on a database with existing data or an empty schema — see [`CODE_AUDIT.md`](CODE_AUDIT.md) for details.
 
 ---
 
-## 7. Database Design
+## API Endpoints
 
-### Current Database
+All endpoints except `/`, `/auth/`, `/user/signup`, and `/user/login` require `Authorization: Bearer <token>`.
 
-The application currently uses SQLite through SQLAlchemy.
+### Authentication & Users
 
-```text
-DATABASE_URL = sqlite:///./expense.db
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/auth/` | Authenticate and return JWT `access_token` + user |
+| `POST` | `/user/signup` | Register user and create 8 default categories |
+| `POST` | `/user/login` | Legacy login (returns user only, no JWT — see `CODE_AUDIT.md`) |
+| `GET` | `/user/me` | Get authenticated user's profile |
+| `PUT` | `/user/me` | Update name and email |
+| `PUT` | `/user/change-password` | Change password |
+
+### Categories
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/categories/` | List current user's categories |
+| `POST` | `/categories/` | Create a custom category (case-insensitive unique check) |
+| `PUT` | `/categories/{category_id}` | Rename a custom category (default categories protected) |
+| `DELETE` | `/categories/{category_id}` | Delete an unused custom category |
+
+### Expenses & ML Forecast
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/expenses/` | List all expenses for the current user |
+| `POST` | `/expenses/` | Create a new expense |
+| `GET` | `/expenses/{expense_id}` | Get a single expense by ID |
+| `PUT` | `/expenses/{expense_id}` | Update an expense |
+| `DELETE` | `/expenses/{expense_id}` | Delete an expense |
+| `GET` | `/expenses/predictions/current-month` | Predict month-end total spending (requires previous-month history) |
+
+### FinMate AI Chat
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/chat/` | Send a message to FinMate AI; returns `{status, reply, pending_deletion}` |
+| `POST` | `/chat/confirm-delete` | Confirm or cancel a pending deletion (`{"confirmed": true \| false}`) |
+
+Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
+
+---
+
+## Machine Learning Forecasting
+
+The active model (`ml/models/current_month_model.pkl`) is a Scikit-learn `LinearRegression` model predicting final monthly spending from 6 features:
+
+- `current_spending`
+- `day_of_month`
+- `days_remaining`
+- `transaction_count`
+- `average_daily_spending`
+- `previous_month_spending`
+
+It is trained on synthetic daily snapshots (days 5, 10, 15, 20, 25) generated from 6 test accounts across June–November 2026 (`ml/scripts/current_month_predictor.py`).
+
+### ML Pipeline Scripts
+
+Run from the project root with your virtual environment active:
+
+```bash
+python ml/scripts/generate_historical_data.py   # Seeds synthetic expenses for testuser3..8
+python ml/scripts/prepare_monthly_data.py       # Extracts PostgreSQL data to CSV
+python ml/scripts/inspect_monthly_data.py       # Inspects raw & monthly CSVs
+python ml/scripts/build_monthly_features.py     # Builds lag/rolling features & splits
+python ml/scripts/test_monthly_model.py         # Evaluates LR vs RandomForest on lag features
+python ml/scripts/current_month_predictor.py    # Backtests & saves current_month_model.pkl
 ```
 
-### Planned Database
+---
 
-The application will migrate to PostgreSQL.
+## FinMate AI Chatbot
 
-The planned relational database will contain the following entities:
-
-#### Users
-
-| Column | Description |
-|---|---|
-| id | Primary key |
-| username | User's name |
-| email | Unique email address |
-| password_hash | Hashed password |
-| created_at | Account creation timestamp |
-
-#### Categories
-
-| Column | Description |
-|---|---|
-| id | Primary key |
-| user_id | Foreign key referencing Users |
-| name | Category name |
-| color | Category display color |
-| created_at | Creation timestamp |
-
-#### Expenses
-
-| Column | Description |
-|---|---|
-| id | Primary key |
-| user_id | Foreign key referencing Users |
-| category_id | Foreign key referencing Categories |
-| title | Expense title |
-| description | Expense description |
-| amount | Expense amount |
-| created_at | Creation timestamp |
-| updated_at | Last update timestamp |
-
-### Database Relationships
-
-- One user can have multiple expenses.
-- One user can create multiple categories.
-- One category can contain multiple expenses.
-- Each expense belongs to a user.
-- An expense can be associated with a category.
-
-Database migrations will be managed using Alembic to maintain controlled schema changes.
+- **Active Chatbot (`app/routers/chat.py`):** Uses LangChain `create_agent` + `ChatGroq` (`openai/gpt-oss-20b`) + `InMemorySaver` checkpointer keyed by `user-{id}`. Supports spending summaries (`current_month`, `previous_month`, `all_time`), listing expenses/categories, adding, updating, and two-step confirmed deletion (with 5-minute expiry and UI confirmation buttons in `frontend/js/chatbot.js`).
+- **Experimental Multi-Agent + RAG (`app/services/chat_bot/`):** A LangGraph workflow that routes questions to a read-only database agent, a PDF RAG agent (`rag_guide.pdf` + `OpenAIEmbeddings`), or both in parallel, then combines answers. Not yet connected to `app/main.py`.
 
 ---
 
-## 8. Installation and Setup
+## Installation & Setup
 
 ### Prerequisites
 
-Make sure the following are installed:
+- Python 3.12+
+- PostgreSQL running locally or remotely
+- Groq API key (required for `/chat/`)
+- OpenAI API key (only required for the experimental RAG module in `app/services/chat_bot/`)
 
-- Python 3.12 or compatible version.
-- Git.
-- pip.
-- A modern web browser.
-
-PostgreSQL will be required when the planned database migration is implemented.
-
-### Step 1: Clone the Repository
+### 1. Clone & Create Virtual Environment
 
 ```bash
 git clone <YOUR_REPOSITORY_URL>
-```
-
-Navigate to the project:
-
-```bash
 cd expense-tracker
-```
-
-### Step 2: Create a Virtual Environment
-
-```bash
 python3 -m venv venv
-```
-
-Activate the environment on Linux:
-
-```bash
 source venv/bin/activate
 ```
 
-### Step 3: Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The current backend dependencies include:
+> **Important:** `requirements.txt` currently only captures core FastAPI/SQLAlchemy/Alembic dependencies. To run ML forecasting and FinMate AI in a fresh environment, also install:
+> ```bash
+> pip install pandas scikit-learn joblib langchain langchain-groq langchain-openai langchain-community langgraph pypdf
+> ```
+> Then regenerate `requirements.txt` with `pip freeze > requirements.txt` (see `CODE_AUDIT.md`).
 
-```text
-fastapi[standard]
-sqlalchemy
-python-jose[cryptography]
-argon2-cffi
-```
+### 3. Configure `.env`
 
-Additional dependencies will be introduced as PostgreSQL, analytics, and Machine Learning features are implemented.
-
-### Step 4: Configure Environment Variables
-
-Sensitive configuration should be stored in a `.env` file rather than hardcoded into application source files.
-
-Example of the planned configuration:
+Create a `.env` file in the project root (never commit it):
 
 ```env
-SECRET_KEY=your_secret_key
+DATABASE_URL=postgresql+psycopg://USER:PASSWORD@localhost:5432/expense_tracker
+GROQ_API_KEY=your_groq_api_key
+OPENAI_API_KEY=your_openai_api_key
+
+# Recommended (app/core/jwt_helper.py reads these with dev fallbacks)
+SECRET_KEY=replace_with_a_long_random_secret
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
-
-DATABASE_URL=your_database_connection_string
 ```
-
-Do not commit `.env` to Git.
-
-The application must be updated to load these settings before using this configuration.
 
 ---
 
-## 9. Running the Application
+## Running the Application
 
-The backend and frontend run separately during development.
-
-### Start the Backend
-
-Navigate to the backend directory:
+### Start Backend (from `app/`)
 
 ```bash
+source venv/bin/activate
 cd app
-```
-
-Activate the virtual environment from the project root if it is not already active:
-
-```bash
-source ../venv/bin/activate
-```
-
-Start FastAPI:
-
-```bash
 python -m uvicorn main:app --reload
 ```
 
-Backend address:
+Backend URL: `http://127.0.0.1:8000`
+Swagger Docs: `http://127.0.0.1:8000/docs`
 
-```text
-http://127.0.0.1:8000
-```
-
-FastAPI interactive API documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-### Start the Frontend
-
-Open another terminal and navigate to the frontend directory:
+### Start Frontend (separate terminal)
 
 ```bash
 cd frontend
-```
-
-Start the development server:
-
-```bash
 python3 -m http.server 5500
 ```
 
-Open the application:
+Open: `http://127.0.0.1:5500`
 
-```text
-http://127.0.0.1:5500
-```
+*(CORS in `app/main.py` allows `http://127.0.0.1:5500`, `http://localhost:5500`, and `http://0.0.0.0:5500`.)*
 
 ---
 
-## 10. Authentication and Security
+## Known Limitations & Code Audit
 
-The application uses JSON Web Tokens (JWT) for authentication.
+A full end-to-end review of bugs, security issues, messy/lengthy files, missing dependencies, tracked junk files, and refactoring suggestions is documented in **[`CODE_AUDIT.md`](CODE_AUDIT.md)**.
 
-### Authentication Workflow
-
-```text
-User Login
-    |
-    v
-Frontend sends credentials
-    |
-    v
-FastAPI validates credentials
-    |
-    v
-Password verification
-    |
-    v
-JWT token generated
-    |
-    v
-Frontend stores access token
-    |
-    v
-Authenticated API requests
-    |
-    v
-Backend validates JWT
-    |
-    v
-Access granted to authorized resources
-```
-
-### Security Considerations
-
-- Passwords must be stored as secure hashes.
-- Protected endpoints must validate authentication.
-- Users must only access their own financial records.
-- Input data must be validated.
-- Database credentials must be kept outside source code.
-- Production deployments must use HTTPS.
-- Authentication tokens should be handled securely.
-
-The current frontend uses browser localStorage for its access token. A production deployment should review token storage and consider stronger protections against cross-site scripting and token theft.
+Key highlights requiring follow-up:
+- Add `SECRET_KEY` to `.env` and remove the dev fallback in `app/core/jwt_helper.py`.
+- Refactor monolithic files (`app/routers/chat.py`, `frontend/js/expenses.js`, `ml/scripts/current_month_predictor.py`, `frontend/css/style.css`).
+- Update `requirements.txt` to include ML and LangChain/LangGraph packages.
+- Remove stray tracked files (`=`, `.venv`, `*.save`) and legacy SQLite backups if no longer needed.
+- Fix Alembic baseline migration (`c9ebdd8aaada`) before deploying to fresh databases.
+- Add automated tests (`pytest`) — currently no test suite exists.
 
 ---
 
-## 11. Machine Learning Roadmap
-
-Machine Learning will be implemented in a separate `ml/` module.
-
-The objective is to use historical expense data to provide intelligent financial insights.
-
-### 11.1 Automatic Expense Categorization
-
-**Problem Type:** Supervised Machine Learning — Multi-class Classification.
-
-The model will predict an expense category using its title and description.
-
-Example:
-
-```text
-Input:
-Bought vegetables and milk
-
-Predicted Category:
-Groceries
-```
-
-Potential algorithms:
-
-- Naive Bayes
-- Logistic Regression
-- Random Forest
-
-Potential preprocessing technique:
-
-- TF-IDF (Term Frequency–Inverse Document Frequency)
-
-### 11.2 Expense Forecasting
-
-**Problem Type:** Regression / Time-Series Forecasting.
-
-The model will analyze historical spending patterns to estimate future expenses.
-
-Potential approaches:
-
-- Linear Regression
-- Random Forest Regression
-- Time-series forecasting methods
-
-### 11.3 Anomaly Detection
-
-**Problem Type:** Unsupervised Machine Learning / Anomaly Detection.
-
-The model will identify unusual transactions compared with historical spending patterns.
-
-Potential approaches:
-
-- Isolation Forest
-- Statistical anomaly detection
-
-### ML Development Lifecycle
-
-Each ML feature will follow this workflow:
-
-1. Define the business problem.
-2. Collect historical data from PostgreSQL.
-3. Perform Exploratory Data Analysis (EDA).
-4. Clean and preprocess the dataset.
-5. Perform feature engineering.
-6. Split the dataset into training and testing sets.
-7. Train baseline algorithms.
-8. Evaluate and compare model performance.
-9. Save the trained model.
-10. Integrate inference with FastAPI.
-11. Monitor performance and retrain when appropriate.
-
-### ML Integration Workflow
-
-```text
-PostgreSQL
-    |
-    v
-Data Extraction
-    |
-    v
-Data Preprocessing
-    |
-    v
-Feature Engineering
-    |
-    v
-Model Training
-    |
-    v
-Model Evaluation
-    |
-    v
-Saved Model
-    |
-    v
-FastAPI Inference
-    |
-    v
-Frontend Insights
-```
-
-Models will initially be trained through separate scripts. Predictions will be generated through a controlled inference layer.
-
-The system will not retrain models every time a user creates an expense.
-
-**Important:** Model performance depends on the availability and quality of historical data. Synthetic datasets can support initial experimentation, but final evaluation must use appropriately representative data.
-
----
-
-## 12. Data Analytics and Visualization
-
-The application will introduce a dedicated analytics module.
-
-The analytics layer will retrieve aggregated financial data from the database and prepare it for visualization.
-
-### Planned Visualizations
-
-| Visualization | Purpose |
-|---|---|
-| Monthly Spending Bar Chart | Compare monthly expenses |
-| Category Pie / Doughnut Chart | Understand category distribution |
-| Daily Spending Line Chart | Observe daily spending patterns |
-| Monthly Trend Chart | Identify spending changes |
-| Category Comparison | Compare spending across categories |
-
-### Visualization Technologies
-
-**Matplotlib**
-
-Used for statistical plots and static report generation.
-
-**Seaborn**
-
-Used for exploratory data analysis and statistical visualization.
-
-**Chart.js**
-
-Used for interactive charts in the frontend.
-
-The backend will provide aggregated data through API endpoints rather than exposing raw database records to the frontend unnecessarily.
-
----
-
-## 13. Development Roadmap
-
-The project will be developed incrementally.
-
-| Phase | Development Area | Status |
-|---|---|---|
-| 1 | Authentication and Authorization | Implemented |
-| 2 | Expense Management | Implemented |
-| 3 | Dashboard | Implemented |
-| 4 | Settings and Appearance | In Progress |
-| 5 | PostgreSQL Migration | Planned |
-| 6 | Category Management | Planned |
-| 7 | Modular Backend Architecture | Planned |
-| 8 | Financial Analytics | Planned |
-| 9 | Data Visualization | Planned |
-| 10 | Automatic Expense Categorization | Planned |
-| 11 | Expense Forecasting | Planned |
-| 12 | Anomaly Detection | Planned |
-| 13 | Testing and Optimization | Planned |
-| 14 | Production Deployment | Planned |
-
----
-
-## 14. Future Improvements
-
-Potential future improvements include:
-
-- Budget management.
-- Monthly spending limits.
-- Income tracking.
-- Savings goals.
-- Recurring expense management.
-- Export financial reports to PDF and Excel.
-- Advanced financial dashboards.
-- User-specific spending recommendations.
-- Model versioning and experiment tracking.
-- Automated ML model retraining.
-- Background tasks for computationally expensive operations.
-- Independent ML deployment when operationally justified.
-- Cloud deployment and monitoring.
-
----
-
-## 15. Contributing
-
-Contributions, suggestions, and improvements are welcome.
-
-For development:
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Implement your changes.
-4. Test your changes.
-5. Submit a pull request.
-
-Example:
-
-```bash
-git checkout -b feature/category-management
-```
-
-Commit changes:
-
-```bash
-git add .
-git commit -m "Add category management"
-```
-
-Push your branch:
-
-```bash
-git push origin feature/category-management
-```
-
----
-
-## 16. License
-
-This project is currently under development.
-
-A formal open-source license can be added when the project is ready for public distribution.
-
----
-
-## Author
-
-**Personal Expense Tracker**
-
-Built as a learning and software development project focused on backend development, database management, data analytics, and Machine Learning.
-
-**Core Goal:** Build a maintainable and scalable personal finance management system that combines traditional expense tracking with data-driven financial intelligence.
+## Roadmap
+
+- Unify `app/routers/chat.py` and `app/services/chat_bot/` into a single modular AI service with persistent memory/pending confirmations.
+- Extract shared frontend API helper (`api.js`) and remove hardcoded `http://127.0.0.1:8000`.
+- Add backend pagination/filtering/aggregation endpoints for expenses & charts.
+- Add automatic expense categorization and anomaly detection ML models.
+- Add `pytest` unit/integration tests and Docker setup.

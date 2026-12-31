@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>All Expenses - Expense Tracker</title>
+    <title>Reports - Expense Tracker</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -41,8 +41,8 @@
             <header class="dashboard-header">
 
                 <div>
-                    <h1>All Expenses</h1>
-                    <p>Manage and track all your expense records.</p>
+                    <h1>Reports</h1>
+                    <p>Filter your expenses and export PDF reports.</p>
                 </div>
 
                 <button id="addExpenseBtn" class="btn-primary">
@@ -89,7 +89,7 @@
                 </div>
                 <div class = "search-container">
                     <input
-                        type="test"
+                        type="text"
                         id = "searchExpense"
                         placeholder="Search by title or description"
                         
@@ -137,7 +137,7 @@
 
                         <tbody id="expenseTableBody">
                             <tr>
-                                <td colspan="6" class="empty-message">
+                                <td colspan="7" class="empty-message">
                                     No expenses found.
                                 </td>
                             </tr>
@@ -282,6 +282,7 @@
                     <select id="editExpenseCategory" required>
                         <option value="" disabled selected>Select a category</option>
                     </select>
+                </div>
 
 
                 <div class="modal-buttons">
@@ -310,6 +311,7 @@
     <!-- JavaScript Files -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+    <script src="js/theme.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/expenses.js"></script>
     <script src="js/reports.js"></script>

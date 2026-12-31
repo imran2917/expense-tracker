@@ -305,10 +305,12 @@ document.getElementById("endDate")?.addEventListener("change", searchExpenses);
 // Clear all filters
 document.getElementById("clearFilters")?.addEventListener("click", function () {
 
-    document.getElementById("startDate").value = "";
-    document.getElementById("endDate").value = "";
+    const startDateInput = document.getElementById("startDate");
+    const endDateInput = document.getElementById("endDate");
 
-    searchExpense.value = "";
+    if (startDateInput) startDateInput.value = "";
+    if (endDateInput) endDateInput.value = "";
+    if (searchExpense) searchExpense.value = "";
 
     searchExpenses();
 
@@ -331,12 +333,16 @@ const totalExpensesElement = document.getElementById("totalExpenses");
 const totalTransactionsElement = document.getElementById("totalTransactions");
 const averageExpenseElement = document.getElementById("averageExpense");
 
-const result = null;
 // Function to Fetch and Display Expenses
 async function loadExpenses() {
 
     // Get login token
     const token = localStorage.getItem("access_token");
+
+    if (!token) {
+        window.location.href = "index.html";
+        return;
+    }
 
     try {
 
@@ -351,6 +357,11 @@ async function loadExpenses() {
         });
 
         // Check whether the request was successful
+        if (response.status === 401) {
+            localStorage.removeItem("access_token");
+            window.location.href = "index.html";
+            return;
+        }
         if (!response.ok) {
 
             alert("Unable to fetch expenses.");
@@ -363,8 +374,15 @@ async function loadExpenses() {
         // Get expenses from the response
         const expenses = result.data.expenses;
         allExpenses = expenses;
-        window.updateMonthlyExpenseChart(expenses);
-        window.updateCategoryExpenseChart(expenses, categoryNames);
+        if (typeof window.updateMonthlyExpenseChart === "function") {
+            window.updateMonthlyExpenseChart(expenses);
+        }
+        if (typeof window.updateCategoryExpenseChart === "function") {
+            window.updateCategoryExpenseChart(expenses, categoryNames);
+        }
+        if (typeof loadCurrentMonthPrediction === "function") {
+            loadCurrentMonthPrediction();
+        }
 
         // sort expenses from newest to oldest
         expenses.sort((a,b) =>
@@ -384,7 +402,7 @@ async function loadExpenses() {
 
             expenseTableBody.innerHTML = `
                 <tr>
-                    <td colspan="6" class="empty-message">
+                    <td colspan="7" class="empty-message">
                         No expenses found.
                     </td>
                 </tr>
@@ -682,76 +700,3 @@ document.getElementById("sortAmount")?.addEventListener("click", function () {
 
     this.textContent = amountAscending ? "Amount ↑" : "Amount ↓";
 });
-// 
-
-// document.getElementById("generateReport")?.addEventListener("click", async function (){
-//     const token = localStorage.getItem("access_token");
-
-//     if (!token) {
-//         alert(" Unable to fetch expense for pdf")
-//         return ;
-//     }
-
-//     try{
-//         const response = await fetch("http://127.0.0.1:8000/expenses", {
-//             method : "GET",
-//             headers : {
-//                 "Authorization" : `Bearer ${token}`
-//             }
-
-//         });
-//         // if the response in success
-//         if (!response.ok) {
-//             alert ("Unable to fetch the  expenses for PDF")
-//             return 
-//         }
-
-//         const result = await response.json();
-//         const expenses = result.data?.expenses || [];
-
-//         if (expenses.length === 0){
-//             alert("No Expenses available to expoert")
-//             return;
-//         }
-
-//         // make use the js pdf 
-//         const { jsPDF } = window.jspdf;
-//         const doc = new jsPDF();
-
-//         // font size 
-//         doc.setFontSize(16);
-//         doc.text("Expense Report", 14, 18);
-        
-//         const tableRows = expenses.map(function (expense) {
-//             return [
-//                 expense.title,
-//                 expense.description || "-",
-//                 "Rs. "+ Number(expense.amount).toLocaleString(),
-//                 new Date(expense.created_at).toLocaleString()
-//             ];
-//         });
-
-//         const totalAmount = expenses.reduce(function (sum, expense){
-//             return sum + Number(expense.amount);
-//         }, 0);
-
-//         doc.autoTable({
-//             head: [["Title", "Description", "Amount", "Date"]],
-//             body : tableRows,
-//             startY: 25
-//         });
-
-//         const finalY = doc.lastAutoTable ? doc.lastAutoTable.finalY + 10 : 40;
-//         doc.setFontSize(12);
-//         doc.text("Total Expenses: Rs. " + totalAmount.toLocaleString(), 14, finalY);
-
-//         doc.save("ExpenseReport.pdf");
-
-
-//     } catch (error){
-//         console.error("PDF Export Error", error);
-//         alert("Unable to generate pdf")
-//     }
-        
-
-// }) 

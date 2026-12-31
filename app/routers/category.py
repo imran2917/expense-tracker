@@ -1,6 +1,7 @@
 
 from models.expense import Expense
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from core.db import get_db
@@ -26,8 +27,15 @@ def create_category(
     current_user: User = Depends(get_current_user)
 ):
 
+    name = category_request_dto.name.strip()
+    if not name:
+        raise HTTPException(
+            status_code=400,
+            detail="Category name cannot be empty"
+        )
+
     existing_category = db.query(Category).filter(
-        Category.name == category_request_dto.name,
+        func.lower(Category.name) == name.lower(),
         Category.user_id == current_user.id
     ).first()
 
@@ -38,7 +46,7 @@ def create_category(
         )
 
     new_category = Category(
-        name=category_request_dto.name,
+        name=name,
         user_id=current_user.id
     )
 
@@ -111,8 +119,15 @@ def update_category(
             detail="Default Categories are not Allowed to Edit"
         )
 
+    name = category_request_dto.name.strip()
+    if not name:
+        raise HTTPException(
+            status_code=400,
+            detail="Category name cannot be empty"
+        )
+
     existing_category = db.query(Category).filter(
-        Category.name == category_request_dto.name,
+        func.lower(Category.name) == name.lower(),
         Category.user_id == current_user.id,
         Category.id != category_id
     ).first()
@@ -123,7 +138,7 @@ def update_category(
             detail="Category name already exists"
         )
 
-    category.name = category_request_dto.name
+    category.name = name
 
     db.commit()
     db.refresh(category)
@@ -159,8 +174,8 @@ def delete_category(
 
     if category.is_default:
         raise HTTPException(
-            status_code = 403,
-            detail = "Default Categories are not allowed to Edit"
+            status_code=403,
+            detail="Default categories cannot be deleted"
         )
 
     existing_expenses = db.query(Expense).filter(

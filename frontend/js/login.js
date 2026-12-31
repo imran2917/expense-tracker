@@ -25,13 +25,13 @@ loginForm.addEventListener("submit", async function (event) {
         const data = await response.json();
 
         if (!response.ok) {
-            message.textContent = data.detail || "Login failed";
+            loginMessage.textContent = data.detail || "Login failed";
             return;
         }
 
         localStorage.setItem("access_token", data.access_token);
 
-        message.textContent = "Login successful!";
+        loginMessage.textContent = "Login successful!";
 
         window.location.href = "dashboard.html";
 
@@ -39,7 +39,7 @@ loginForm.addEventListener("submit", async function (event) {
 
         console.error("Login Error:", error);
 
-        message.textContent = "Unable to connect to server.";
+        loginMessage.textContent = "Unable to connect to server.";
 
     }
 

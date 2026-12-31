@@ -1,4 +1,8 @@
-console.log("Settings JavaScript is loaded!");
+const logoutBtn = document.getElementById("logoutBtn");
+logoutBtn?.addEventListener("click", function () {
+    localStorage.removeItem("access_token");
+    window.location.href = "index.html";
+});
 
 const passwordForm = document.getElementById("passwordForm");
 
@@ -17,7 +21,7 @@ async function loadUserProfile() {
     const token = localStorage.getItem("access_token");
 
     if (!token) {
-        profileMessage.textContent = "Please login first.";
+        window.location.href = "index.html";
         return;
     }
 

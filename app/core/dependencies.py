@@ -21,8 +21,8 @@ def get_current_user(
     if credentials is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail = "User Not Found",
-            headers = {"WWW-Authenticate " : "Beared"}
+            detail="Authentication token missing",
+            headers={"WWW-Authenticate": "Bearer"}
         )
 
     token = credentials.credentials

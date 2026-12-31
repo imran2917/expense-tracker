@@ -16,6 +16,7 @@ if config.config_file_name is not None:
 # target_metadata = mymodel.Base.metadata
 from core.db import BASE, engine
 import models.user
+import models.category
 import models.expense
 
 target_metadata = BASE.metadata

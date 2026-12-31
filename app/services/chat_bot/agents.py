@@ -61,10 +61,10 @@ RAG_PROMPT = ChatPromptTemplate.from_messages([
 ])
 
 
-def rag_agent(llm, question : str) -> str:
+def rag_agent(llm, question: str) -> str:
     context = get_context(question)
-    chain = RAG_PROMPT | llm | StrOutputParser
-    return chain.invoke({"context" : context, "question" : question})
+    chain = RAG_PROMPT | llm | StrOutputParser()
+    return chain.invoke({"context": context, "question": question})
 
 
 
@@ -84,18 +84,20 @@ Rules:
 """
 
 
-_db_agent = create_agent(
-    model = get_llm(),
-    tools = db_tools,
-    system_prompt = DB_SYSTEM_PROMPT,
-    cotext_shema = ExpenseAgentContext
-)
+@lru_cache
+def _get_db_agent():
+    return create_agent(
+        model=get_llm(),
+        tools=db_tools,
+        system_prompt=DB_SYSTEM_PROMPT,
+        context_schema=ExpenseAgentContext,
+    )
 
 
-def database_agent(question : str, context : ExpenseAgentContext) -> str:
-    result = _db_agent.invoke(
-        {"messages" : [{"role" : "user", "content" : question}]},
-        context = context
+def database_agent(question: str, context: ExpenseAgentContext) -> str:
+    result = _get_db_agent().invoke(
+        {"messages": [{"role": "user", "content": question}]},
+        context=context
     )
     return result["messages"][-1].content
 
